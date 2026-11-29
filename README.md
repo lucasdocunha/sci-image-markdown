@@ -7,7 +7,7 @@
 [![Model](https://img.shields.io/badge/Model-Qwen2.5--VL--3B-blueviolet.svg?logo=huggingface&logoColor=white)](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct)
 [![PEFT](https://img.shields.io/badge/Fine--Tuning-4--bit%20QLoRA%20(NF4)-success.svg)](https://github.com/huggingface/peft)
 [![Benchmark](https://img.shields.io/badge/Benchmark-ICDAR%202026%20Task%202-orange.svg)](https://arxiv.org/abs/2607.26848)
-[![Tests](https://img.shields.io/badge/Tests-13%2F13%20Passing-brightgreen.svg)]()
+[![Tests](https://img.shields.io/badge/Tests-60%2F60%20Passing-brightgreen.svg)]()
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 **Framework de Pesquisa e Engenharia para Extração de Tabelas Numéricas a partir de Figuras Científicas em Markdown Estruturado.**  
@@ -31,6 +31,7 @@
 - [9. Guia de Início Rápido](#9-guia-de-início-rápido)
 - [10. Estrutura de Diretórios](#10-estrutura-de-diretórios)
 - [11. Testes Automatizados](#11-testes-automatizados)
+- [12. Contribuições Recentes (branch `synthetic_dataset`)](#12-contribuições-recentes-branch-synthetic_dataset)
 
 ---
 
@@ -171,6 +172,36 @@ distribuição de complexidade dos dados processados (45% `easy`, 40% `medium` e
 duplicadas. Para gerar somente um nível, use `--difficulty hard`. O gerador não
 substitui um diretório não vazio sem `--overwrite`.
 
+### Dataset sintético de duas figuras (compostas)
+
+O script `mix_single_graphics.py` cria figuras compostas **com duas tabelas**,
+pareando registros de figura única: as imagens são compostas lado a lado
+(horizontal), empilhadas (vertical) ou no modo misto, com espaçamento branco e
+sem distorcer os pixels originais, e as tabelas Markdown dos dois painéis são
+concatenadas com uma linha em branco (conteúdo preservado byte a byte):
+
+```bash
+python mix_single_graphics.py \
+    --input-file data/processed/train.jsonl \
+    --output-dir data/synthetic_two_graphics \
+    --num-samples 1200 --layout random --pairing random --seed 42
+```
+
+Opções principais: `--layout random|horizontal|vertical`, `--alignment
+pad|scale` (padding branco preservando pixels ou escala para dimensões iguais),
+`--spacing` (gap entre painéis), `--pairing random|same-paper|different-paper`
+e `--image-dir/-I` para apontar onde estão as imagens de origem (descobertas
+automaticamente relativas ao JSONL de entrada quando omitido). O diretório de
+saída recebe `images/`, um `<split>.jsonl` com o mesmo nome do split de entrada
+(ex.: `train.jsonl`) e `manifest.json`; diretórios não vazios são rejeitados sem
+`--overwrite`. Exemplos reais gerados estão versionados em
+`examples/synthetic_samples/`.
+
+O treino com esse dataset usa `configs/training/train_qwen2_5_vl_3b_two_graphics.yaml`
+(3 épocas, QLoRA, `max_table_chars: 2000` para acomodar duas tabelas) e o job
+`run_train_two_graphics.sh`, que também cria automaticamente o link de
+`data/synthetic_two_graphics` a partir de `/media/ssd2` quando disponível.
+
 ### Degradação do dataset original
 
 O script `augment_images.py` usa Albumentations para criar cópias degradadas
@@ -197,8 +228,16 @@ foto da página em ângulo (perspectiva), e pelo menos uma degradação local
 escolhida entre desfoque gaussiano, ruído gaussiano, ruído de sensor camera
 (ISO) e perda de resolução, fechando com artefatos JPEG e realce excessivo
 (sharpen) nas severidades suficientes. Cada cópia é salva em PNG. Ajuste com
-`--rotation-limit`, `--severity mild|moderate|strong` e `--seed`. Degradações
-fortes podem prejudicar a leitura; inspecione algumas cópias antes de treinar.
+`--rotation-limit`, `--severity mild|moderate|strong|salt_pepper` e `--seed`.
+Degradações fortes podem prejudicar a leitura; inspecione algumas cópias antes
+de treinar. O nível `salt_pepper` é o mais leve: mantém apenas sal-e-pimenta
+(1–3%), desfoque mínimo (3×3), variação de brilho (±10%) e de saturação (±15),
+com todos os outros estágios neutralizados.
+
+Toda a lógica de degradação fica em `src/data/augment_images_online.py`
+(tabela de severidades + construção do pipeline) e é **compartilhada** entre a
+geração offline e a augmentação on-the-fly do treino — não há parâmetros
+duplicados entre os dois caminhos.
 
 O padrão `--split all` processa cada split separadamente, sem redistribuir
 imagens entre treino, validação e teste. O diretório de saída
@@ -212,14 +251,47 @@ sobreposição entre origem e saída. Os arquivos originais permanecem intactos.
 Para repetir uma execução, escolha outro diretório de saída; com a mesma semente,
 entradas e ambiente, as cópias são reproduzíveis.
 
+### Augmentação on-the-fly (sem pré-geração)
+
+Em vez de materializar cópias em disco, o treino pode degradar a imagem **dentro
+do `Dataset.__getitem__`**: a cada acesso sorteia-se um conjunto novo de
+parâmetros, então a mesma figura é degradada de forma diferente em cada época.
+Um gate probabilístico por acesso decide se aquele exemplo é degradado ou limpo
+(`augment_probability`) — por exemplo, `0.20` degrada ~20% dos acessos e mantém
+80% limpos. Validação e teste nunca são degradados (`augment=False`).
+
+```yaml
+# configs/training/train_qwen2_5_vl_3b_onfly.yaml (dose leve)
+data:
+  augment:
+    enabled: true
+    rotation_limit: 10.0
+    severity: salt_pepper   # mild | moderate | strong | salt_pepper
+    augment_probability: 0.20
+```
+
+O config `train_qwen2_5_vl_3b_onfly_equiv.yaml` implementa a equivalência ao
+run offline com cópias (12 épocas × gate 0.75 = mesma exposição degradada por
+figura, ~1.085 steps), permitindo comparar as duas implementações de igual para
+igual. Jobs prontos para o cluster:
+
+```bash
+sbatch run_train_baseline.sh          # controle limpo (configs/default.yaml)
+sbatch run_train_onfly.sh             # degradação on-the-fly (salt_pepper/0.20)
+sbatch run_train_onfly_equiv.sh       # equivalência ao offline (12 ep, gate 0.75)
+```
+
 ### Diagnóstico por transformação
 
 O modo `--diagnostic` gera, para o split selecionado (idealmente `--split
-test`), um conjunto isolado por transformação — `baseline`, `rotate`,
-`stretch`, `grayscale`, `hue_gamma`, `perspective`, `shadow`, `blur`,
-`gauss_noise`, `iso_noise`, `downscale`, `sharpen` e `jpeg` — em que cada
-cópia recebe uma única transformação (ou nenhuma, no `baseline`), aplicada
-sempre com intensidades da severidade escolhida:
+test`), um conjunto isolado por transformação, em que cada cópia recebe uma
+única transformação (ou nenhuma, no `baseline`), aplicada sempre com as
+intensidades da severidade escolhida. O menu foi podado de 34 para **14
+conjuntos** após a primeira rodada de medições — permanecem apenas as
+degradações destrutivas ou de piso que ainda trazem informação:
+`baseline`, `rotate`, `stretch`, `perspective`, `shadow`, `sharpen`, `jpeg`,
+`motion_blur`, `median_blur`, `pixelate`, `ringing_overshoot`, `zoom_blur`,
+`skew` e `rain` (piso de calibração):
 
 ```bash
 python augment_images.py --diagnostic --split test --severity strong \
@@ -227,15 +299,32 @@ python augment_images.py --diagnostic --split test --severity strong \
 ```
 
 Cada conjunto fica em `<output-dir>/<transformação>/` com imagens, JSONLs e
-manifest próprio. Avalie o modelo em cada conjunto e compare com o baseline
-para identificar quais degradações mais derrubam as métricas.
+manifest próprio. A avaliação em lote é orquestrada pelo SLURM, com retomada
+automática (conjuntos cujo `report.json` já existe são pulados) e limite de
+24 h por job:
+
+```bash
+sbatch run_diag_eval.sh <ADAPTER_PATH> data/diagnostic
+python rank_diag.py        # ranking consolidado por icdar_score (delta vs baseline)
+```
+
+O `run_diag_eval.sh` escreve `outputs/eval_results/diag_<set>/report.json` e
+`predictions.jsonl` por conjunto, e imprime ao final a tabela de sensibilidade
+(`icdar`, `valid`, `recall`, `rmse`, `delta_pp`).
 
 
 Para treinar com originais e cópias, crie um arquivo de treino combinado separado
 (os caminhos absolutos dos originais permitem carregar as duas origens):
 
-Use `data/augmented/train_combined.jsonl` em `data.train_file`, mantendo
-`data.val_file` e `data.test_file` apontando para os splits originais.
+```bash
+python scripts/build_train_combined.py --overwrite
+sbatch run_train_augmented.sh
+```
+
+O builder grava `data/augmented/train_combined.jsonl` (cópias com caminho
+relativo + originais com caminho absoluto); use-o em `data.train_file`, mantendo
+`data.val_file` e `data.test_file` apontando para os splits originais
+(`configs/training/train_qwen2_5_vl_3b_aug.yaml`).
 
 ---
 
@@ -330,17 +419,22 @@ pip install matplotlib
 # Execução direta interativa:
 .venv/bin/python train.py --config configs/default.yaml
 
-# Execução protegida em background com logs desvinculados:
-bash run_train.sh
-tail -f train.log
+# No cluster (SLURM): cada experimento tem seu job dedicado
+sbatch run_train_baseline.sh        # controle limpo
+sbatch run_train_augmented.sh       # originais + cópias pré-geradas
+sbatch run_train_onfly.sh           # degradação on-the-fly (salt_pepper/0.20)
+sbatch run_train_onfly_equiv.sh     # equivalência ao offline (gate 0.75, 12 ep)
+sbatch run_train_two_graphics.sh    # dataset sintético de duas figuras
 ```
 
 ### 4. Avaliação Comparativa de Benchmark
 
 ```bash
 bash run_eval_both.sh
+# ou uma avaliação isolada por tag (report + predictions isolados):
+sbatch run_eval.sh <TAG> <ADAPTER_PATH> data/processed/test.jsonl
 ```
-Os relatórios estruturados são salvos em `outputs/eval_results/base_model/` e `outputs/eval_results/finetuned_model/`.
+Os relatórios estruturados são salvos em `outputs/eval_results/base_model/` e `outputs/eval_results/finetuned_model/` (e em `outputs/eval_results/<TAG>/` para o `run_eval.sh`).
 
 ### 5. Inferência em Imagem Única (CLI)
 
@@ -367,24 +461,45 @@ Gera um modelo consolidado e desacoplado em `outputs/merged_model/` para servir 
 sci-image-markdown/
 ├── README.md                  # Apresentação geral do repositório (PT-BR)
 ├── detalhamento.ipynb         # Caderno interativo com plots reais (Base64) e simulações
-├── configs/                   # Configurações modulares (default.yaml, qlora.yaml, etc.)
+├── configs/                   # Configurações modulares
+│   ├── default.yaml           # Controle limpo (QLoRA, 3 épocas, CE)
+│   └── training/              # icdar_metric_loss, qlora, onfly, onfly_equiv, aug, two_graphics
 ├── docs/                      # Central de documentação
 │   ├── detalhamento.md        # Dissecação técnica profunda (loss, QLoRA, arquitetura)
 │   ├── BENCHMARK_RESULTS.md   # Relatório oficial de benchmark e SOTA
+│   ├── AUGMENTATION_REPORT.md # Relatório de augmentação e transformações
 │   ├── CONTEXT.md             # Glossário e contexto físico-químico ALD/ALE
 │   ├── AGENTS.md              # Workflows de agentes autônomos
 │   ├── adr/                   # Architecture Decision Records
 │   └── agents/                # Especificações de labels e triage
+├── examples/
+│   └── synthetic_samples/     # Amostras versionadas do dataset sintético de 2 figuras
+├── scripts/
+│   └── build_train_combined.py  # Monta train_combined.jsonl (originais + cópias)
 ├── src/                       # Código-fonte modular (data, models, metrics, training, inference)
+│   └── data/
+│       ├── augment_images_online.py  # Pipeline de degradação compartilhado (severidades)
+│       └── dataset.py                # Dataset com gate de augmentação on-the-fly
 ├── prepare_data.py            # CLI: download e processamento de dados
+├── generate_synthetic_dataset.py  # Gerador de dataset sintético por dificuldade
+├── mix_single_graphics.py     # Gerador de figuras compostas de duas tabelas
+├── augment_images.py          # CLI: degradação offline + modo diagnóstico
 ├── train.py                   # CLI: treinamento QLoRA
 ├── evaluate.py                # CLI: avaliação de benchmark
 ├── predict.py                 # CLI: inferência em imagem única
 ├── export.py                  # CLI: fusão de pesos
-├── run_train.sh               # Script bash de treinamento em background
-├── run_eval_both.sh           # Script bash de avaliação comparativa
+├── rank_diag.py               # Ranking dos reports de diagnóstico por transformação
+├── run_train.sh               # Treino em background (legado)
+├── run_train_baseline.sh      # SLURM: controle limpo
+├── run_train_augmented.sh     # SLURM: originais + cópias
+├── run_train_onfly.sh         # SLURM: on-the-fly (salt_pepper/0.20)
+├── run_train_onfly_equiv.sh   # SLURM: on-the-fly equivalente ao offline
+├── run_train_two_graphics.sh  # SLURM: dataset sintético de duas figuras
+├── run_eval.sh                # SLURM: avaliação isolada por tag
+├── run_eval_both.sh           # Avaliação comparativa base vs fine-tuned
+├── run_diag_eval.sh           # SLURM: diagnóstico por transformação (resume)
 ├── run_export.sh              # Script bash de fusão de pesos
-└── tests/                     # 13 testes unitários e de integração
+└── tests/                     # 60 testes unitários e de integração
 ```
 
 ---
@@ -394,23 +509,63 @@ sci-image-markdown/
 Execute a suíte com o pytest:
 
 ```bash
-.venv/bin/pytest -v
+.venv/bin/pytest -q
+# 60 passed
 ```
 
+As suítes cobrem configuração, dataset (incluindo o gate de probabilidade e a
+estabilidade sem augmentação), métricas ICDAR (TEDS/RMS/composite), parser de
+tabelas, perda ICDAR (token-weighted/SCST/híbrida), augmentação de imagens
+(severidades `mild|moderate|strong|salt_pepper`, reprodutibilidade por semente,
+recusa de saídas inseguras), gerador sintético, gerador de duas figuras e
+regressão do `mix_single_graphics`:
+
 ```text
-============================= test session starts ==============================
-tests/test_config.py::test_load_default_config PASSED                    [  7%]
-tests/test_config.py::test_merge_configs PASSED                          [ 15%]
-tests/test_dataset.py::test_synthetic_data_generation_and_loading PASSED [ 23%]
-tests/test_metrics.py::test_normalized_edit_distance PASSED              [ 30%]
-tests/test_metrics.py::test_extract_numerical_cells PASSED               [ 38%]
-tests/test_metrics.py::test_compute_numerical_cell_metrics_perfect_match PASSED [ 46%]
-tests/test_metrics.py::test_compute_numerical_cell_metrics_partial_match PASSED [ 53%]
-tests/test_metrics.py::test_table_extraction_evaluator PASSED            [ 61%]
-tests/test_table_parser.py::test_extract_markdown_table_block_raw PASSED [ 69%]
-tests/test_table_parser.py::test_extract_markdown_table_block_fenced PASSED [ 76%]
-tests/test_table_parser.py::test_parse_markdown_to_dataframe_valid PASSED [ 84%]
-tests/test_table_parser.py::test_parse_markdown_to_dataframe_invalid PASSED [ 92%]
-tests/test_table_parser.py::test_dataframe_to_markdown_roundtrip PASSED  [100%]
-============================== 13 passed in 2.65s ==============================
+tests/test_config.py                    # carregamento e merge de configs
+tests/test_dataset.py                   # gate on-the-fly e dataset estático
+tests/test_icdar_metrics.py             # TEDS, RMS e score composto
+tests/test_table_parser.py              # extração/parse/roundtrip de markdown
+tests/test_metrics.py                   # células numéricas e métricas auxiliares
+tests/test_icdar_loss.py                # token-weighted, SCST e híbrida
+tests/test_image_augmentation.py        # severidades, sementes, diagnósticos
+tests/test_synthetic_dataset_generator.py  # gerador sintético
+tests/test_mix_single_graphics.py       # composição de duas figuras
 ```
+
+---
+
+## 12. Contribuições Recentes (branch `synthetic_dataset`)
+
+Trabalho da branch, agrupado por tema e commit:
+
+### Augmentação e robustez (Adryan)
+- **Degradação on-the-fly no Dataset** (`60a2e48`): pipeline aplicado dentro do
+  `__getitem__`, com sorteio novo de parâmetros por acesso.
+- **Pipeline compartilhado + modo diagnóstico** (`1cf7196`): acumulação de
+  stretch/grayscale/perspectiva/ruído em um único `build_pipeline`,
+  `save_applied_params`, nomes derivados do stem e `--diagnostic`.
+- **Config de treino combinado** (`07a513b`) e contrato de avaliação reutilizável
+  (`bb5c1a7`), com jobs SLURM para sicret2 (`c7f866a`).
+- **Gate `augment_probability`** (`464a041`): degradação por acesso e run de
+  equivalência ao offline (12 épocas, gate 0.75).
+- **Nível `salt_pepper`** (`91f9022`): dose mínima com sal-e-pimenta, desfoque
+  3×3, brilho ±10% e saturação ±15, exposto em todos os validadores (`e109426`).
+- **Framework de diagnóstico** (`d4ba8c1`, `099faea`): menu de transformações
+  isoladas, orquestrador SLURM com retomada e limite de 24 h, ranking
+  consolidado (`bb2caa7`).
+- **Robustez operacional** (`6246459`, `7201edc`, `00053fe`): caminhos de log
+  absolutos no SLURM, `logs/` versionado e nota de compatibilidade CUDA do
+  sicret2 (fallback silencioso para CPU).
+
+### Dados sintéticos e composição (Murilo)
+- **Primeira versão do gerador sintético** (`f9c7b1c`): `generate_synthetic_dataset.py`
+  com 25 famílias coerentes com ALD/ALE, dificuldades `easy/medium/hard` e
+  proporções de split oficiais 723/104/373.
+- **Dataset sintético com distorção** (`e9c8260`): pipeline `augment_images.py`
+  com Albumentations, manifestos e testes, além da seção correspondente no README.
+- **Dataset de duas figuras** (`6db360a`, `3093379`): `mix_single_graphics.py`
+  compõe dois gráficos com espaçamento e concatena as tabelas; descoberta
+  automática de diretórios de imagem relativos ao JSONL de entrada.
+- **Config e job de treino** (`c30fef4`):
+  `configs/training/train_qwen2_5_vl_3b_two_graphics.yaml` e
+  `run_train_two_graphics.sh`, com link automático do dataset em `/media/ssd2`.
