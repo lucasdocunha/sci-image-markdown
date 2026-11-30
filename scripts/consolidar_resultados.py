@@ -10,6 +10,11 @@ OUT_DIR = BASE_DIR / "data" / "resultados_pro_slide"
 
 CHECKPOINTS = [
     {
+        "id": "lightonocr_3_4b_context_ce",
+        "display_name": "LightOnOCR-3-4B + Context (Title+Type+Caption)",
+        "local_target": "-",
+    },
+    {
         "id": "lightonocr_3_4b_caption_ce",
         "display_name": "LightOnOCR-3-4B + Caption (CE Loss)",
         "local_target": "-",

@@ -45,6 +45,7 @@ class LazyMultimodalDataset(Dataset):
             target_table=table,
             system_prompt=item["system_prompt"],
             caption=item.get("caption"),
+            context=item.get("context"),
             min_pixels=self.min_pixels,
             max_pixels=self.max_pixels,
         )

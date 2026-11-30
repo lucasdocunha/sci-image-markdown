@@ -99,6 +99,7 @@ def main(
                     res = predictor.predict_image(
                         resolved_path,
                         caption=rec.get("caption"),
+                        context=rec.get("context"),
                         sample_id=rec.get("id"),
                     )
                     pred_table = res["markdown_table"]

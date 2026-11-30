@@ -25,6 +25,7 @@ def format_qwen_vl_conversation(
     target_table: Optional[str] = None,
     system_prompt: str = DEFAULT_SYSTEM_PROMPT,
     caption: Optional[str] = None,
+    context: Optional[str] = None,
     min_pixels: Optional[int] = None,
     max_pixels: Optional[int] = None,
 ) -> List[Dict[str, Any]]:
@@ -40,7 +41,9 @@ def format_qwen_vl_conversation(
         "with clear column headers. If there are multiple panels or subplots, extract a separate "
         "table for each panel."
     )
-    if caption and str(caption).strip():
+    if context and str(context).strip():
+        user_text += f"\n\nContext:\n{str(context).strip()}"
+    elif caption and str(caption).strip():
         user_text += f"\n\nFigure Caption: {str(caption).strip()}"
 
     messages = [

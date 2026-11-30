@@ -54,16 +54,43 @@ class SciImageTableDataset(Dataset):
         self.double_table_aug_prob = float(double_table_aug_prob)
         self.rng = random.Random(seed)
 
-        # Build fallback caption index from raw metadata
+        # Build fallback caption and context index from raw metadata
         self.caption_index: Dict[str, str] = {}
+        self.context_index: Dict[str, str] = {}
         for meta_file in ["data/raw/train_metadata.jsonl", "data/raw/validation_metadata.jsonl", "data/raw/test_metadata.jsonl"]:
             if os.path.exists(meta_file):
                 try:
                     for mline in read_jsonl(meta_file):
                         cid = mline.get("id")
+                        if not cid:
+                            continue
                         cap = mline.get("caption")
-                        if cid and cap:
+                        if cap:
                             self.caption_index[cid] = str(cap).strip()
+                        
+                        # Build context
+                        title = str(mline.get("source_title") or "").strip()
+                        subdomain = str(mline.get("subdomain") or "").replace("_", " ").title().strip()
+                        classes = []
+                        for c in mline.get("classification") or []:
+                            if isinstance(c, dict) and "label" in c:
+                                classes.append(c["label"])
+                            elif isinstance(c, str):
+                                classes.append(c)
+                        unique_classes = list(dict.fromkeys(classes))
+                        fig_types = ", ".join(unique_classes).strip()
+
+                        c_parts = []
+                        if title:
+                            c_parts.append(f"- Paper Title: {title}")
+                        if subdomain:
+                            c_parts.append(f"- Domain: {subdomain}")
+                        if fig_types:
+                            c_parts.append(f"- Figure Type: {fig_types}")
+                        if cap:
+                            c_parts.append(f"- Figure Caption: {str(cap).strip()}")
+                        if c_parts:
+                            self.context_index[cid] = "\n".join(c_parts)
                 except Exception:
                     pass
 
@@ -153,6 +180,7 @@ class SciImageTableDataset(Dataset):
         markdown_table = item.get("table", item.get("markdown", item.get("target", "")))
         sample_id = item.get("id", str(idx))
         caption = item.get("caption") or self.caption_index.get(sample_id) or self.caption_index.get(item.get("id"))
+        context = item.get("context") or self.context_index.get(sample_id) or self.context_index.get(item.get("id"))
         metadata = dict(item.get("metadata", {}))
 
         # Apply 10% double-table augmentation (stacks image vertically on top of itself + repeats table)
@@ -168,6 +196,7 @@ class SciImageTableDataset(Dataset):
             "image_path": image_path,
             "table": markdown_table,
             "caption": caption,
+            "context": context,
             "system_prompt": self.system_prompt,
             "metadata": metadata,
         }
