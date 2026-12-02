@@ -30,10 +30,9 @@ def _has_ground_truth(record: dict) -> bool:
 @click.option("--metadata", default="data/raw/validation_metadata.jsonl", help="HF metadata.jsonl with the bbox of every panel.")
 @click.option("--image-root", default="data/raw", help="Folder the metadata file_name is relative to.")
 @click.option("--adapter-path", default=None, help="Optional path to trained PEFT LoRA adapter.")
-@click.option("--margin", default=0.0, type=float, help="Fraction of the bbox size added around each crop.")
 @click.option("--out-dir", required=True, help="Directory for panel_predictions.jsonl and predictions_official.jsonl.")
 @click.option("--max-samples", default=None, type=int, help="Optional maximum number of figures.")
-def main(config, model_config, training_config, metadata, image_root, adapter_path, margin, out_dir, max_samples):
+def main(config, model_config, training_config, metadata, image_root, adapter_path, out_dir, max_samples):
     """Predicts one table per panel crop for every figure with ground truth."""
     import torch
     from tqdm import tqdm
@@ -66,7 +65,7 @@ def main(config, model_config, training_config, metadata, image_root, adapter_pa
             if rec["sample_id"] in done_ids:
                 continue
             image = Image.open(os.path.join(image_root, rec["file_name"])).convert("RGB")
-            item = {"sample_id": rec["sample_id"], "panels": predict_panels(predict, image, rec["bbox"], margin)}
+            item = {"sample_id": rec["sample_id"], "panels": predict_panels(predict, image, rec["bbox"])}
             done.append(item)
             handle.write(json.dumps(item, ensure_ascii=False) + "\n")
             handle.flush()

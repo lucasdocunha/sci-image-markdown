@@ -24,12 +24,6 @@ def test_crop_is_clamped_to_the_image():
     assert crop.size == (50, 20)
 
 
-def test_margin_grows_the_crop_inside_the_image():
-    bbox = {"x": 50, "y": 20, "width": 100, "height": 50}
-    assert crop_panel(_image(), bbox, margin=0.1).size == (120, 60)
-    assert crop_panel(_image(), {"x": 0, "y": 0, "width": 200, "height": 100}, margin=0.1).size == (200, 100)
-
-
 def test_predict_panels_keeps_first_table_per_panel():
     seen = []
 
