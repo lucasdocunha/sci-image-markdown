@@ -51,6 +51,7 @@ Thumbs.db
 *.pid
 /data/*
 !/data/resultados_pro_slide/
+!/data/synthetic_270/
 /outputs/
 .pytest_cache/
 logs/
