@@ -196,9 +196,25 @@ def main():
             f"| {r['Checkpoint']} | {r['Local (antigo)']} | {r['Oficial (weighted)']} | {r['RMS oficial']} | {r['TEDS oficial']} | {r['n_panels']} | {r['extra_tables']} | {r['Status']} |"
         )
 
-    md_lines.append("")
-    md_lines.append("---")
-    md_lines.append("*Gerado automaticamente pelo pipeline de avaliação oficial.*")
+    md_lines.extend([
+        "",
+        "### Modos de Inferência Avaliados (`Whole`, `Hybrid`, `Crop+Fallback`)",
+        "",
+        "Os checkpoints marcados com `(Whole)`, `(Hybrid)` e `(Crop+Fallback)` usam o **mesmo modelo treinado**, alterando apenas a estratégia de inferência multi-painel (`evaluate.py` + `evaluate_panels.py` + `src/inference/panels.py`):",
+        "",
+        "- **`Whole` (Figura Inteira):** envia a figura completa de uma só vez ao modelo. Em figuras com muitos painéis `(a), (b), (c)...`, o modelo ocasionalmente pula painéis (no `LightOnOCR-3-4B + Context`, 32 de 605 painéis ficaram sem tabela e receberam nota `0`, resultando em `40,20`).",
+        "- **`Crop+Fallback` (Recorte em Tudo + Fallback):** recorta **todos** os painéis da figura pelo `bbox` do metadata e prediz cada painel isoladamente com o contexto do artigo, juntando depois as tabelas por `panel_id`. No split de teste existem **10 painéis** (em 6 figuras) cujo `bbox` está ausente ou com `panel_id` trocado no metadata (no recorte puro eles zerariam); o **fallback** reaproveita automaticamente a predição da figura inteira (`Whole`) para esses painéis sem `bbox` ou para qualquer recorte sem tabela válida (`40,20 → 41,83`).",
+        "- **`Hybrid` (Figura Inteira + Recorte apenas nos Painéis Vazios — melhor resultado: `42,42`):** mantém todas as tabelas já extraídas na inferência de figura inteira (preservando eixos X compartilhados e legendas entre painéis) e executa o recorte por `bbox` **somente nos painéis que ficaram vazios** (apenas 51 painéis em 26 figuras no modelo de `40,20`, ~3 min de inferência vs ~1h30 do recorte completo). Une o ganho de cobertura do recorte sem perder a precisão numérica da figura inteira (`RMS 18,70`, `TEDS 66,14`, **+0,61 acima do 1º lugar do leaderboard `41,81`**).",
+        "",
+        "### Principais Achados Experimentais",
+        "",
+        "1. **Injeção de Contexto Completo (`Title + Domain + Figure Type + Caption`)** elevou a figura inteira de `38,18` → `40,20` (+2,02).",
+        "2. **Recorte Híbrido + Contexto** elevou de `40,20` → **`42,42`** (+2,22), superando o 1º lugar do leaderboard (`41,81`) e também o modo `Crop+Fallback` (`41,83`, +0,59).",
+        "3. **Experimento com 270 sintéticas adicionais (`Synth270`, 3 seeds):** sem contexto nas imagens sintéticas (e todas single-panel), a nota de figura inteira caiu levemente (`40,20 → 38,29 / 38,92`), mas o recorte recuperou forte (`41,52` idêntico em `seed 42` e `seed 123` no `Crop+Fallback`). Próximo passo natural: incluir contexto sintético (`Title / Domain / Figure Type / Caption`) nas novas imagens sintéticas para alinhar com o prompt do treino.",
+        "",
+        "---",
+        "*Gerado automaticamente pelo pipeline de avaliação oficial.*",
+    ])
 
     readme_path = OUT_DIR / "README.md"
     readme_path.write_text("\n".join(md_lines))
