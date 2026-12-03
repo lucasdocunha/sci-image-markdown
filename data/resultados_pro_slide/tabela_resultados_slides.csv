@@ -8,7 +8,7 @@ Checkpoint,ID,Local (antigo),Local (re-executado),Oficial (weighted),RMS oficial
 "LightOnOCR-3-4B + Context + Synth270 (seed 2026, Crop+Fallback)",lightonocr_3_4b_context_synth270_ce_seed2026_crop,-,-,-,-,-,-,-,Pendente
 "LightOnOCR-3-4B + Context + Synth270 (seed 2026, Hybrid)",lightonocr_3_4b_context_synth270_ce_seed2026_hybrid,-,-,-,-,-,-,-,Pendente
 "LightOnOCR-3-4B + Context + Synth270 (seed 2026, Whole)",lightonocr_3_4b_context_synth270_ce_seed2026,-,-,-,-,-,-,-,Pendente
-LightOnOCR-3-4B + Context (Crop+Fallback),lightonocr_3_4b_context_ce_crop,-,-,-,-,-,-,-,Pendente
+LightOnOCR-3-4B + Context (Crop+Fallback),lightonocr_3_4b_context_ce_crop,-,-,41.83,18.10,65.55,605,0,Concluído
 LightOnOCR-3-4B + Context (Hybrid),lightonocr_3_4b_context_ce_hybrid,-,-,42.42,18.70,66.14,605,0,Concluído
 LightOnOCR-3-4B + Context (Title+Type+Caption),lightonocr_3_4b_context_ce,-,54.26,40.20,17.12,63.27,605,38,Concluído
 LightOnOCR-3-4B + Caption (CE Loss),lightonocr_3_4b_caption_ce,-,53.80,38.84,16.13,61.56,605,32,Concluído

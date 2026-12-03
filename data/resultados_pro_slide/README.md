@@ -19,7 +19,7 @@ Avaliação realizada no split de **teste oficial (373 figuras, 605 painéis)** 
 | LightOnOCR-3-4B + Context + Synth270 (seed 2026, Crop+Fallback) | - | - | - | - | - | - | Pendente |
 | LightOnOCR-3-4B + Context + Synth270 (seed 2026, Hybrid) | - | - | - | - | - | - | Pendente |
 | LightOnOCR-3-4B + Context + Synth270 (seed 2026, Whole) | - | - | - | - | - | - | Pendente |
-| LightOnOCR-3-4B + Context (Crop+Fallback) | - | - | - | - | - | - | Pendente |
+| LightOnOCR-3-4B + Context (Crop+Fallback) | - | 41.83 | 18.10 | 65.55 | 605 | 0 | Concluído |
 | LightOnOCR-3-4B + Context (Hybrid) | - | 42.42 | 18.70 | 66.14 | 605 | 0 | Concluído |
 | LightOnOCR-3-4B + Context (Title+Type+Caption) | - | 40.20 | 17.12 | 63.27 | 605 | 38 | Concluído |
 | LightOnOCR-3-4B + Caption (CE Loss) | - | 38.84 | 16.13 | 61.56 | 605 | 32 | Concluído |
