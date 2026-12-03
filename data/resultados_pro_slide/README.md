@@ -10,6 +10,17 @@ Avaliação realizada no split de **teste oficial (373 figuras, 605 painéis)** 
 
 | Checkpoint | Métrica Local (antigo) | Oficial (`weighted`) | RMS Oficial | TEDS Oficial | Painéis Avaliados | Tabelas Extras | Status |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| LightOnOCR-3-4B + Context + Synth270 (seed 42, Crop+Fallback) | - | 41.52 | 17.31 | 65.73 | 605 | 0 | Concluído |
+| LightOnOCR-3-4B + Context + Synth270 (seed 42, Hybrid) | - | 40.69 | 16.40 | 64.98 | 605 | 0 | Concluído |
+| LightOnOCR-3-4B + Context + Synth270 (seed 42, Whole) | - | 38.29 | 15.03 | 61.56 | 605 | 24 | Concluído |
+| LightOnOCR-3-4B + Context + Synth270 (seed 123, Crop+Fallback) | - | 41.52 | 17.77 | 65.27 | 605 | 0 | Concluído |
+| LightOnOCR-3-4B + Context + Synth270 (seed 123, Hybrid) | - | 41.30 | 17.61 | 64.99 | 605 | 0 | Concluído |
+| LightOnOCR-3-4B + Context + Synth270 (seed 123, Whole) | - | 38.92 | 16.55 | 61.29 | 605 | 25 | Concluído |
+| LightOnOCR-3-4B + Context + Synth270 (seed 2026, Crop+Fallback) | - | - | - | - | - | - | Pendente |
+| LightOnOCR-3-4B + Context + Synth270 (seed 2026, Hybrid) | - | - | - | - | - | - | Pendente |
+| LightOnOCR-3-4B + Context + Synth270 (seed 2026, Whole) | - | - | - | - | - | - | Pendente |
+| LightOnOCR-3-4B + Context (Crop+Fallback) | - | - | - | - | - | - | Pendente |
+| LightOnOCR-3-4B + Context (Hybrid) | - | 42.42 | 18.70 | 66.14 | 605 | 0 | Concluído |
 | LightOnOCR-3-4B + Context (Title+Type+Caption) | - | 40.20 | 17.12 | 63.27 | 605 | 38 | Concluído |
 | LightOnOCR-3-4B + Caption (CE Loss) | - | 38.84 | 16.13 | 61.56 | 605 | 32 | Concluído |
 | LightOnOCR-3-4B + Caption (ICDAR Loss v3) | - | 37.50 | 14.15 | 60.85 | 605 | 53 | Concluído |
