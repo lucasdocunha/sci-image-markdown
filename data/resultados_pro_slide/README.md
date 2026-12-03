@@ -10,6 +10,7 @@ Avaliação realizada no split de **teste oficial (373 figuras, 605 painéis)** 
 
 | Checkpoint | Métrica Local (antigo) | Oficial (`weighted`) | RMS Oficial | TEDS Oficial | Painéis Avaliados | Tabelas Extras | Status |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| LightOnOCR-3-4B + Context (Title+Type+Caption) | - | 40.20 | 17.12 | 63.27 | 605 | 38 | Concluído |
 | LightOnOCR-3-4B + Caption (CE Loss) | - | 38.84 | 16.13 | 61.56 | 605 | 32 | Concluído |
 | LightOnOCR-3-4B + Caption (ICDAR Loss v3) | - | 37.50 | 14.15 | 60.85 | 605 | 53 | Concluído |
 | LightOnOCR-3-4B (Recorde) | 52,32 | 38.18 | 15.73 | 60.62 | 605 | 29 | Concluído |

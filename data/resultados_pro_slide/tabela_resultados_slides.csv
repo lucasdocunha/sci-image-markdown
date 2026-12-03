@@ -1,4 +1,5 @@
 Checkpoint,ID,Local (antigo),Local (re-executado),Oficial (weighted),RMS oficial,TEDS oficial,n_panels,extra_tables,Status
+LightOnOCR-3-4B + Context (Title+Type+Caption),lightonocr_3_4b_context_ce,-,54.26,40.20,17.12,63.27,605,38,Concluído
 LightOnOCR-3-4B + Caption (CE Loss),lightonocr_3_4b_caption_ce,-,53.80,38.84,16.13,61.56,605,32,Concluído
 LightOnOCR-3-4B + Caption (ICDAR Loss v3),lightonocr_3_4b_caption_icdar,-,52.15,37.50,14.15,60.85,605,53,Concluído
 LightOnOCR-3-4B (Recorde),lightonocr_52_32,"52,32",52.60,38.18,15.73,60.62,605,29,Concluído
