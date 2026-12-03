@@ -2,11 +2,16 @@
 
 Avaliação realizada no split de **teste oficial (373 figuras, 605 painéis)** utilizando a métrica oficial por painel (DePlot Datapoints F1 para RMS e PubTables-1M para TEDS).
 
-### Referências da Competição no Teste:
-- **1º Lugar do Leaderboard:** 41,81
-- **Baseline Oficial:** 35,97
+### Referências da Competição no Teste (Top 3 & Baseline Oficial):
 
-### Tabela Comparativa:
+| Referência | Abordagem | Oficial (`weighted`) | RMS Oficial | TEDS Oficial |
+| :--- | :--- | :---: | :---: | :---: |
+| 🥇 **1º Lugar: TeleOCR-VL** | Ensemble Multi-VLM + Sintéticos Massivos | **41.81** | 17.23 | 66.39 |
+| 🥈 **2º Lugar: VLMinators** | Qwen2.5-VL-7B + Contexto do Artigo | **40.80** | 17.29 | 64.31 |
+| 🥉 **3º Lugar: Ricoh_SRCB** | Multi-VLM + Recorte por Painel (Crop) | **38.67** | 16.23 | 61.12 |
+| 📌 **Baseline Oficial ICDAR** | Qwen3-VL-8B Zero-Shot | **35.97** | 14.08 | 57.86 |
+
+### Nossos Checkpoints (Tabela Comparativa):
 
 | Checkpoint | Métrica Local (antigo) | Oficial (`weighted`) | RMS Oficial | TEDS Oficial | Painéis Avaliados | Tabelas Extras | Status |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |

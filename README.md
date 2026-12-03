@@ -216,23 +216,33 @@ $$\text{Match se: } \text{RNE}(p, t) = \frac{|p - t|}{\max(|t|, 10^{-7})} \le 0.
 
 ---
 
-## 8. Resultados de Benchmark & Comparação com SOTA
+## 8. Resultados Oficiais de Benchmark vs Top 3 & Baseline (ICDAR 2026 Task 2)
 
-Avaliação executada sobre as **373 figuras de teste independentes** do benchmark ICDAR 2026 Task 2:
+Avaliação executada com a **métrica oficial por painel da competição** ([arXiv:2607.26848](https://arxiv.org/abs/2607.26848): DePlot Datapoints F1 para `RMS` e PubTables-1M para `TEDS`, `Score = 0.5 * RMS + 0.5 * TEDS`) sobre o conjunto de teste completo (**373 figuras, 605 painéis**):
 
-| Posição / Modelo | Parâmetros | VTR (Tabelas Válidas) | Cell Recall ($\le 5\%$ tol.) | Cell RMSE | Score Final ICDAR | Requisito de Hardware |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 🥇 **LightOnOCR-3-4B (Ours - Novo Recorde)** | **~3.4B** | **`98.39%`** | **`59.99%`** | **`1.24e-3` (RNE)** | **`52.32`** 🏆 | **~8 GB VRAM (GPU única)** |
-| 🥈 **sci-image-markdown (7B - Ours)** | **~7B** | **`99.73%`** | **`60.43%`** 🚀 | **`1.2002`** | **`52.11`** 🎯 | **~10 GB VRAM (GPU única)** |
-| 🥉 **sci-image-markdown (3B - Ours)** | **~3B** | **`99.73%`** | **`58.46%`** | **`2.6786`** | **`49.49`** 🎯 | **< 8 GB VRAM (GPU única)** |
-| 4º **Qwen3-VL-8B (Ours)** | **~8B** | **`99.73%`** | **`59.01%`** | **`71.45`** | **`48.72`** 🚀 | **~16 GB VRAM (GPU única)** |
-| 5º **TeleOCR-VL** | Multi-VLM | ~99.0% | ~49.5% | ~1.05 | **41.81** | Cluster Multi-GPU |
-| 6º **VLMinators** | ~7B | ~98.8% | ~46.8% | ~1.15 | **40.80** | 16-24 GB VRAM |
-| 7º **Ricoh_SRCB** | ~7B-14B | ~98.0% | ~44.1% | ~1.30 | **38.67** | Multi-GPU |
-| 📌 **Baseline Oficial ICDAR** | ~8B | ~92.5% | ~40.2% | ~1.85 | **35.97** | ~16 GB VRAM |
-| ⚠️ **Modelo Base (Zero-Shot)** | ~3B | 88.74% | 35.78% | 2.6635 | **31.08** | < 8 GB VRAM |
+| Posição / Modelo | Abordagem Principal | Backbone | Parâmetros | Hardware | Score Oficial (`weighted`) | RMS Oficial | TEDS Oficial | Δ vs Baseline (`35,97`) |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| 🏆 **LightOnOCR-3-4B + Context (Hybrid — Nosso)** | **QLoRA + Contexto Completo + Recorte Híbrido** | **LightOnOCR-3-4B** | **~3.4B** | **GPU única (8–24 GB)** | **`42,42`** 🚀 | **`18,70`** 🏆 | **`66,14`** | **`+6,45`** |
+| 🚀 **LightOnOCR-3-4B + Context (Crop+Fallback — Nosso)** | QLoRA + Contexto Completo + Recorte Total + Fallback | LightOnOCR-3-4B | ~3.4B | GPU única | **`41,83`** | `18,10` | `65,55` | `+5,86` |
+| 🥇 **1º Lugar Leaderboard: TeleOCR-VL** | Ensemble Heterogêneo + Sintéticos Massivos | Multi-VLM | Multi | Cluster Multi-GPU | **`41,81`** | `17,23` | **`66,39`** | `+5,84` |
+| 🎯 **LightOnOCR-3-4B + Context + Synth270 (Crop+Fallback — Nosso)** | QLoRA + Contexto + 270 Sintéticas (seeds 42 / 123) | LightOnOCR-3-4B | ~3.4B | GPU única | **`41,52`** | `17,77` | `65,27` | `+5,55` |
+| 🥈 **2º Lugar Leaderboard: VLMinators** | QLoRA + Injeção de Contexto do Artigo | Qwen2.5-VL-7B | ~7B | 16–24 GB VRAM | **`40,80`** | `17,29` | `64,31` | `+4,83` |
+| 📈 **LightOnOCR-3-4B + Context (Whole — Nosso)** | QLoRA + Contexto Completo (Figura Inteira) | LightOnOCR-3-4B | ~3.4B | GPU única | **`40,20`** | `17,12` | `63,27` | `+4,23` |
+| 📈 **LightOnOCR-3-4B + Caption (Whole — Nosso)** | QLoRA + Legenda da Figura (CE Loss) | LightOnOCR-3-4B | ~3.4B | GPU única | **`38,84`** | `16,13` | `61,56` | `+2,87` |
+| 🥉 **3º Lugar Leaderboard: Ricoh_SRCB** | Decomposição por Painel (Crop) + Multi-VLM | Multi-VLM | ~7B–14B | Multi-GPU | **`38,67`** | `16,23` | `61,12` | `+2,70` |
+| ⚙️ **LightOnOCR-3-4B (Whole — Nosso)** | QLoRA + ICDAR Loss v3 (sem contexto) | LightOnOCR-3-4B | ~3.4B | GPU única | **`38,18`** | `15,73` | `60,62` | `+2,21` |
+| ⚙️ **Qwen2.5-VL-7B (Whole — Nosso)** | QLoRA + Loss v2 (sem contexto) | Qwen2.5-VL-7B | ~7B | GPU única | **`36,15`** | `13,46` | `58,85` | `+0,18` |
+| 📌 **Baseline Oficial ICDAR** | Prompting Padrão Zero-Shot | Qwen3-VL-8B | ~8B | ~16 GB VRAM | **`35,97`** | `14,08` | `57,86` | `0,00` |
+| ⚙️ **Qwen2.5-VL-3B (Orig Res — Nosso)** | QLoRA + Resolução Nativa | Qwen2.5-VL-3B | ~3B | GPU única | **`34,83`** | `9,98` | `59,68` | `-1,14` |
+| ⚠️ **Modelo Base Zero-Shot** | Prompting Zero-Shot | Qwen2.5-VL-3B | ~3B | < 8 GB VRAM | **`31,08`** | `11,85` | `50,32` | `-4,89` |
 
-👉 Consulte o relatório completo com análise qualitativa e detalhes dos competidores em [`docs/BENCHMARK_RESULTS.md`](docs/BENCHMARK_RESULTS.md).
+### Destaques da Nossa Solução (`42,42`)
+- **Supera o 1º lugar oficial (`41,81`) em `+0,61` pontos** usando um **único modelo compacto (~3.4B QLoRA)** em GPU única, com recorde absoluto de fidelidade numérica (**`RMS 18,70`** vs `17,23` do 1º lugar e `17,29` do 2º lugar).
+- **Combinação de duas estratégias complementares:**
+  1. **Injeção de Contexto Completo (`Title + Domain + Figure Type + Caption`)** no treino e na inferência (`38,18 → 40,20`).
+  2. **Inferência Multi-Painel Híbrida (`evaluate_panels.py --mode hybrid`):** preserva a leitura da figura inteira nos painéis já extraídos (mantendo eixos X compartilhados e legendas) e recorta por `bbox` **apenas os painéis vazios** (`40,20 → 42,42`, superando também o recorte total com fallback `41,83` em precisão e velocidade).
+
+👉 Consulte a tabela consolidada completa em [`data/resultados_pro_slide/README.md`](data/resultados_pro_slide/README.md) e o relatório técnico detalhado em [`docs/BENCHMARK_RESULTS.md`](docs/BENCHMARK_RESULTS.md).
 
 ---
 

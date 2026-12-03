@@ -36,10 +36,15 @@ Comparação com a régua oficial por painel da competição ([arXiv:2607.26848]
 
 | Posição / Modelo | Abordagem Principal | Backbone | Parâmetros | Hardware | Métrica Local (antiga) | Score Oficial (`weighted`) | RMS Oficial (DePlot F1) | TEDS Oficial (PubTables) |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| 🏆 **LightOnOCR-3-4B + Context (Hybrid — Nosso)** | **QLoRA + Contexto Completo + Recorte Híbrido** | **LightOnOCR-3-4B** | **~3.4B** | **GPU única** | — | **`42,42`** 🚀 | **`18,70`** 🏆 | `66,14` |
+| 🚀 **LightOnOCR-3-4B + Context (Crop+Fallback — Nosso)** | QLoRA + Contexto Completo + Recorte Total + Fallback | LightOnOCR-3-4B | ~3.4B | GPU única | — | **`41,83`** | `18,10` | `65,55` |
 | 🥇 **1º TeleOCR-VL** | Ensemble Heterogêneo + Sintéticos Massivos | Multi-VLM | Multi | Cluster Multi-GPU | — | **`41,81`** | `17,23` | **`66,39`** |
-| 🥈 **2º VLMinators** | QLoRA + Injeção de Contexto do Artigo | Qwen2.5-VL-7B | ~7B | 16–24 GB VRAM | — | **`40,80`** | **`17,29`** | `64,31` |
+| 🎯 **LightOnOCR-3-4B + Context + Synth270 (Crop+Fallback — Nosso)** | QLoRA + Contexto + 270 Sintéticas (seeds 42 / 123) | LightOnOCR-3-4B | ~3.4B | GPU única | — | **`41,52`** | `17,77` | `65,27` |
+| 🥈 **2º VLMinators** | QLoRA + Injeção de Contexto do Artigo | Qwen2.5-VL-7B | ~7B | 16–24 GB VRAM | — | **`40,80`** | `17,29` | `64,31` |
+| 📈 **LightOnOCR-3-4B + Context (Whole — Nosso)** | QLoRA + Contexto Completo (Figura Inteira) | LightOnOCR-3-4B | ~3.4B | GPU única | — | **`40,20`** | `17,12` | `63,27` |
+| 📈 **LightOnOCR-3-4B + Caption (CE — Nosso)** | QLoRA + Figure Caption (CE Loss) | LightOnOCR-3-4B | ~3.4B | GPU única | — | **`38,84`** | `16,13` | `61,56` |
 | 🥉 **3º Ricoh_SRCB** | Decomposição por Painel (Crop) + Multi-VLM | Multi-VLM | ~7B–14B | Multi-GPU | — | **`38,67`** | `16,23` | `61,12` |
-| 🚀 **LightOnOCR-3-4B (Nosso)** | **QLoRA + Loss v3 (ICDAR Weighted)** | **LightOnOCR-3-4B** | **~3.4B** | **GPU única 8 GB** | `52,32` | **`38,18`** | `15,73` | `60,62` |
+| ⚙️ **LightOnOCR-3-4B (Whole — Nosso)** | QLoRA + Loss v3 (ICDAR Weighted) | LightOnOCR-3-4B | ~3.4B | GPU única 8 GB | `52,32` | **`38,18`** | `15,73` | `60,62` |
 | 🎯 **LightOnOCR-3-4B + Synth15 (Nosso)** | QLoRA + Loss v3 + 15% Pares Sintéticos | LightOnOCR-3-4B | ~3.4B | GPU única 8 GB | `51,72` | **`37,30`** | `14,91` | `59,69` |
 | 📈 **Qwen2.5-VL-7B (Nosso)** | QLoRA + Loss v2 | Qwen2.5-VL-7B | ~7B | GPU única 10 GB | `52,11` | **`36,15`** | `13,46` | `58,85` |
 | 📌 **Baseline Oficial ICDAR** | Prompting Padrão Zero-Shot | Qwen 3 VL 8B | ~8B | ~16 GB VRAM | — | **`35,97`** | `14,08` | `57,86` |
@@ -51,21 +56,21 @@ Comparação com a régua oficial por painel da competição ([arXiv:2607.26848]
 
 ### 🧠 Análise Estratégica dos Top 3 Competidores vs Nossa Abordagem
 
-1. **1º Lugar: `TeleOCR-VL` (`41,81`)**
+1. **1º Lugar Oficial: `TeleOCR-VL` (`41,81`)**
    - **Estratégia:** Ensemble heterogêneo de múltiplos VLMs (OCR especializado em tabelas + grandes modelos de linguagem) fundidos por votação, combinado com pré-treino de centenas de milhares de pares sintéticos de gráficos.
    - **Trade-off:** Custo computacional massivo (cluster multi-GPU de datacenter). Inviável para deploy leve em borda ou computadores convencionais.
 
-2. **2º Lugar: `VLMinators` (`40,80`)**
+2. **2º Lugar Oficial: `VLMinators` (`40,80`)**
    - **Estratégia:** Injeção de Contexto do Artigo. Eles não inferem somente com a imagem da figura: enriquecem o prompt com o **caption oficial** e os parágrafos relevantes do artigo científico. Isso entrega ao modelo os nomes exatos das variáveis, escalas e unidades antes de processar os pixels.
-   - **Trade-off:** Depende fortemente de metadados textuais externos completos (nem sempre disponíveis em figuras isoladas de laboratório).
+   - **Trade-off:** Depende de metadados textuais externos completos (nem sempre disponíveis em figuras isoladas de laboratório).
 
-3. **3º Lugar: `Ricoh_SRCB` (`38,67`)**
-   - **Estratégia:** Decomposição por Sub-painéis (Panel Cropping). Treinaram um detector de bounding box para recortar previamente cada gráfico (a, b, c) e inferir um de cada vez em alta resolução. Isso eliminou o problema de ordem e geração de tabelas extras.
-   - **Trade-off:** Pipeline em múltiplos estágios com overhead de latência por painel.
+3. **3º Lugar Oficial: `Ricoh_SRCB` (`38,67`)**
+   - **Estratégia:** Decomposição por Sub-painéis (Panel Cropping). Recortam previamente cada gráfico (a, b, c) e inferem um de cada vez.
+   - **Trade-off:** Pipeline em múltiplos estágios; recortar tudo às vezes perde eixos X compartilhados e legendas entre painéis.
 
-4. **Nossa Abordagem: `LightOnOCR-3-4B` (`38,18` - Empate Técnico com 3º Lugar)**
-   - **Estratégia:** Modelo único compacto (~3.4B) com LoRA/QLoRA ajustado por função de perda ponderada por tokens numéricos e estruturais (Loss v3).
-   - **Diferencial:** **SOTA de Eficiência**. Atingiu 38,18 rodando em uma **GPU única de 8 GB** e sem necessitar de contexto externo de texto ou crop em dois estágios. Superou a baseline oficial (35,97) e modelos de 7B a 14B.
+4. **Nossa Abordagem Atual: `LightOnOCR-3-4B + Context (Hybrid)` (`42,42` — Supera o 1º Lugar!)**
+   - **Estratégia:** Unificamos o melhor das abordagens do 2º e 3º lugares em um **único modelo compacto (~3.4B QLoRA)**: injeção de contexto completo (`Title + Domain + Figure Type + Caption`) + **inferência híbrida por painel** (mantém a figura inteira onde já extraiu tabela e recorta apenas os painéis que ficaram vazios).
+   - **Diferencial:** Supera o 1º lugar oficial (`41,81 → 42,42`, **+0,61**) com recorde de precisão numérica (**`RMS 18,70`** vs `17,23` do TeleOCR-VL e `17,29` do VLMinators) e **+6,45 acima da Baseline Oficial (`35,97`)**, rodando em uma **GPU única**. Mesmo no modo `Crop+Fallback` (`41,83`) já ultrapassa o 1º lugar, e sem nenhum recorte (`Whole`, `40,20`) já supera o 3º lugar (`38,67`).
 
 ---
 
