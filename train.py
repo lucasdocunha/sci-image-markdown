@@ -17,21 +17,42 @@ logger = setup_logger("train")
 @click.option("--config", default="configs/default.yaml", help="Path to base configuration YAML.")
 @click.option("--model-config", default=None, help="Optional model override configuration YAML.")
 @click.option("--training-config", default=None, help="Optional training override configuration YAML.")
-def main(config: str, model_config: str, training_config: str):
+@click.option("--seed", default=None, type=int, help="Optional random seed override (seeds Python, NumPy, PyTorch, LoRA init, and DataLoader).")
+@click.option("--output-dir", default=None, help="Optional training.output_dir override.")
+def main(config: str, model_config: str, training_config: str, seed: int, output_dir: str):
     """Fine-tunes a Vision-Language Model on Sci-Image Task 2."""
+    from transformers import set_seed
+
     cfg = load_config(config)
 
     if model_config:
         cfg = merge_configs(cfg, load_config(model_config))
     if training_config:
         cfg = merge_configs(cfg, load_config(training_config))
+    if seed is not None:
+        cfg["seed"] = int(seed)
+    if output_dir is not None:
+        cfg.setdefault("training", {})["output_dir"] = output_dir
 
-    logger.info(f"Loaded configuration for experiment: {cfg.get('experiment_name')}")
+    run_seed = int(cfg.get("seed", 42))
+    set_seed(run_seed)
+    logger.info(
+        f"Loaded configuration for experiment: {cfg.get('experiment_name')} "
+        f"(seed={run_seed}, output_dir={cfg.get('training', {}).get('output_dir')})"
+    )
 
-    # Load datasets (Real + Synthetic + 10% Double-Table Augmentation)
+    # Load datasets (Real + Full Extra Synthetic + Optional Sampled Synthetic + Double-Table Augmentation)
     data_cfg = cfg.get("data", {})
     max_res = data_cfg.get("max_image_resolution", 280)
     extra_train_paths = []
+
+    raw_full_extra = data_cfg.get("extra_train_files") or []
+    if isinstance(raw_full_extra, str):
+        full_extra_paths = [raw_full_extra]
+    else:
+        full_extra_paths = [p for p in raw_full_extra if p]
+    for p in full_extra_paths:
+        logger.info(f"Including full extra training dataset (100%): {p}")
 
     synth_train_file = data_cfg.get("synthetic_train_file")
     if synth_train_file:
@@ -40,10 +61,10 @@ def main(config: str, model_config: str, training_config: str):
             synth_num = int(data_cfg.get("synthetic_num_samples", 400))
             logger.info(f"Synthetic train file not found at {synth_train_file}. Generating {synth_num} synthetic samples in {synth_dir}...")
             from generate_synthetic_dataset import generate_dataset
-            generate_dataset(synth_dir, num_samples=synth_num, seed=int(cfg.get("seed", 42)), overwrite=True)
+            generate_dataset(synth_dir, num_samples=synth_num, seed=run_seed, overwrite=True)
         if os.path.exists(synth_train_file):
             extra_train_paths.append(synth_train_file)
-            logger.info(f"Including synthetic training dataset: {synth_train_file}")
+            logger.info(f"Including sampled synthetic training dataset: {synth_train_file}")
 
     double_aug_prob = float(data_cfg.get("double_table_aug_prob", 0.02))
     synth_ratio_raw = data_cfg.get("synthetic_sample_ratio", 0.02)
@@ -55,12 +76,14 @@ def main(config: str, model_config: str, training_config: str):
         max_image_resolution=max_res,
         extra_data_paths=extra_train_paths,
         extra_sample_ratio=synth_sample_ratio,
+        full_extra_data_paths=full_extra_paths,
         double_table_aug_prob=double_aug_prob,
-        seed=int(cfg.get("seed", 42)),
+        seed=run_seed,
     )
     logger.info(
         f"Loaded {len(train_dataset)} total training samples "
-        f"(extra_sources={len(extra_train_paths)}, synth_ratio={synth_sample_ratio}, double_table_aug_prob={double_aug_prob:.0%})."
+        f"(full_extra_sources={len(full_extra_paths)}, sampled_extra_sources={len(extra_train_paths)}, "
+        f"synth_ratio={synth_sample_ratio}, double_table_aug_prob={double_aug_prob:.0%}, seed={run_seed})."
     )
 
     eval_dataset = None

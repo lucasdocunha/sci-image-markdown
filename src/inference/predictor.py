@@ -9,6 +9,7 @@ import pandas as pd
 
 from ..models.loader import load_model_and_processor
 from ..models.qwen_vl import QwenVLTableExtractor
+from ..data.preprocessor import DEFAULT_USER_PROMPT, build_user_prompt
 from ..metrics.table_parser import parse_markdown_to_dataframe, extract_markdown_table_block
 from ..utils.logging import setup_logger
 
@@ -28,6 +29,9 @@ class TablePredictor:
         eval_cfg = cfg.get("evaluation", {})
         data_cfg = cfg.get("data", {})
         self.max_image_resolution = data_cfg.get("max_image_resolution", 280)
+        self.user_prompt = data_cfg.get("user_prompt") or DEFAULT_USER_PROMPT
+        self.panel_hint = data_cfg.get("panel_hint")
+        self.context_mode = str(data_cfg.get("context_mode") or "auto").lower()
 
         # Build fallback caption and context index from metadata
         from ..utils.io import read_jsonl
@@ -85,8 +89,14 @@ class TablePredictor:
         caption: Optional[str] = None,
         context: Optional[str] = None,
         sample_id: Optional[str] = None,
+        n_panels: Optional[int] = None,
+        context_mode: Optional[str] = None,
     ) -> Dict[str, Any]:
-        """Runs table extraction on a single image path or PIL image."""
+        """Runs table extraction on a single image path or PIL image.
+
+        `n_panels` fills the `data.panel_hint` template, when the config has one.
+        `context_mode` controls metadata prompt injection: 'auto', 'context', 'caption', or 'none'.
+        """
         if isinstance(image_input, str):
             image = Image.open(image_input).convert("RGB")
             if not sample_id:
@@ -94,16 +104,29 @@ class TablePredictor:
         else:
             image = image_input.copy() if hasattr(image_input, "copy") else image_input
 
-        if sample_id:
-            if not context:
-                context = self.context_index.get(sample_id)
-            if not caption:
-                caption = self.caption_index.get(sample_id)
+        mode = str(context_mode or self.context_mode or "auto").lower()
+        if mode == "none":
+            context = None
+            caption = None
+        else:
+            if sample_id:
+                if mode in ("auto", "context") and not context:
+                    context = self.context_index.get(sample_id)
+                if mode in ("auto", "caption") and not caption:
+                    caption = self.caption_index.get(sample_id)
+            if mode == "caption":
+                context = None
 
         if self.max_image_resolution:
             image.thumbnail((self.max_image_resolution, self.max_image_resolution))
 
-        raw_output = self.extractor.predict(image, caption=caption, context=context)
+        user_prompt = build_user_prompt(self.user_prompt, n_panels, self.panel_hint)
+        raw_output = self.extractor.predict(
+            image,
+            caption=caption,
+            context=context,
+            user_prompt=user_prompt,
+        )
         table_block = extract_markdown_table_block(raw_output) or raw_output
         df, is_valid = parse_markdown_to_dataframe(table_block)
 

@@ -7,7 +7,7 @@ from PIL import Image
 import torch
 from qwen_vl_utils import process_vision_info
 
-from ..data.preprocessor import format_qwen_vl_conversation, DEFAULT_SYSTEM_PROMPT
+from ..data.preprocessor import format_qwen_vl_conversation, DEFAULT_SYSTEM_PROMPT, DEFAULT_USER_PROMPT
 
 
 class QwenVLTableExtractor:
@@ -38,12 +38,14 @@ class QwenVLTableExtractor:
         image: Image.Image,
         caption: Optional[str] = None,
         context: Optional[str] = None,
+        user_prompt: Optional[str] = None,
     ) -> str:
         """Extracts markdown table from a single PIL image."""
         messages = format_qwen_vl_conversation(
             image=image,
             target_table=None,
             system_prompt=self.system_prompt,
+            user_prompt=user_prompt or DEFAULT_USER_PROMPT,
             caption=caption,
             context=context,
             min_pixels=self.min_pixels,

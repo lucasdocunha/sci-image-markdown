@@ -20,10 +20,25 @@ DEFAULT_SYSTEM_PROMPT = (
 )
 
 
+DEFAULT_USER_PROMPT = (
+    "Extract all numerical data points from this scientific figure panel into a Markdown table "
+    "with clear column headers. If there are multiple panels or subplots, extract a separate "
+    "table for each panel."
+)
+
+
+def build_user_prompt(base: str, n_panels: Optional[int], panel_hint: Optional[str]) -> str:
+    """Appends the panel-count hint (a template with {n}) when the figure has known panels."""
+    if not panel_hint or not n_panels:
+        return base
+    return f"{base} {panel_hint.format(n=n_panels)}"
+
+
 def format_qwen_vl_conversation(
     image: Image.Image,
     target_table: Optional[str] = None,
     system_prompt: str = DEFAULT_SYSTEM_PROMPT,
+    user_prompt: str = DEFAULT_USER_PROMPT,
     caption: Optional[str] = None,
     context: Optional[str] = None,
     min_pixels: Optional[int] = None,
@@ -36,11 +51,7 @@ def format_qwen_vl_conversation(
     if max_pixels is not None:
         image_dict["max_pixels"] = max_pixels
 
-    user_text = (
-        "Extract all numerical data points from this scientific figure panel into a Markdown table "
-        "with clear column headers. If there are multiple panels or subplots, extract a separate "
-        "table for each panel."
-    )
+    user_text = user_prompt
     if context and str(context).strip():
         user_text += f"\n\nContext:\n{str(context).strip()}"
     elif caption and str(caption).strip():

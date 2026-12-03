@@ -28,6 +28,13 @@ console = Console()
 @click.option("--output-report", default="outputs/eval_results/report.json", help="Path to save evaluation JSON report.")
 @click.option("--save-predictions", default=None, help="Optional path to save generated predictions JSONL.")
 @click.option("--max-samples", default=None, type=int, help="Optional maximum number of samples to evaluate.")
+@click.option("--metadata", default=None, help="HF metadata.jsonl; gives the panel count per figure for data.panel_hint.")
+@click.option(
+    "--context-mode",
+    default=None,
+    type=click.Choice(["auto", "context", "caption", "none"], case_sensitive=False),
+    help="Override context/caption injection mode (default: from config or 'auto').",
+)
 def main(
     config: str,
     model_config: str,
@@ -38,6 +45,8 @@ def main(
     output_report: str,
     save_predictions: str,
     max_samples: int,
+    metadata: str,
+    context_mode: str,
 ):
     """Runs full evaluation and prints domain table extraction metrics."""
     from tqdm import tqdm
@@ -48,6 +57,8 @@ def main(
         cfg = merge_configs(cfg, load_config(model_config))
     if training_config:
         cfg = merge_configs(cfg, load_config(training_config))
+    if context_mode:
+        cfg.setdefault("data", {})["context_mode"] = context_mode
     eval_cfg = cfg.get("evaluation", {})
     evaluator = TableExtractionEvaluator(rel_tol=eval_cfg.get("numerical_relative_tolerance", 0.05))
 
@@ -57,6 +68,7 @@ def main(
         test_records = test_records[:max_samples]
         logger.info(f"Subsetting evaluation to first {len(test_records)} samples.")
     ground_truths = [r.get("table", r.get("markdown", "")) for r in test_records]
+    n_panels = {m["id"]: len(m.get("bbox") or []) for m in read_jsonl(metadata)} if metadata else {}
 
     pred_records = []
     if predictions_file:
@@ -96,12 +108,16 @@ def main(
                     resolved_path = img_path
 
                 try:
-                    res = predictor.predict_image(
-                        resolved_path,
-                        caption=rec.get("caption"),
-                        context=rec.get("context"),
-                        sample_id=rec.get("id"),
-                    )
+                    predict_kwargs = {
+                        "caption": rec.get("caption"),
+                        "context": rec.get("context"),
+                        "sample_id": rec.get("id"),
+                    }
+                    if rec.get("id") in n_panels:
+                        predict_kwargs["n_panels"] = n_panels[rec["id"]]
+                    if context_mode:
+                        predict_kwargs["context_mode"] = context_mode
+                    res = predictor.predict_image(resolved_path, **predict_kwargs)
                     pred_table = res["markdown_table"]
                     raw_output = res["raw_output"]
                     is_valid = res["is_valid_table"]

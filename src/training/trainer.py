@@ -69,8 +69,12 @@ def build_training_arguments(cfg: Dict[str, Any]) -> TrainingArguments:
     warmup_steps = t_cfg.get("warmup_steps", 20)
     optim = t_cfg.get("optim", "paged_adamw_8bit")
 
+    seed = int(cfg.get("seed", 42))
+
     return TrainingArguments(
         output_dir=output_dir,
+        seed=seed,
+        data_seed=seed,
         num_train_epochs=t_cfg.get("num_train_epochs", 3),
         max_steps=t_cfg.get("max_steps", -1),
         per_device_train_batch_size=t_cfg.get("per_device_train_batch_size", 1),

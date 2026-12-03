@@ -58,5 +58,28 @@ def test_synthetic_data_generation_and_loading():
         )
         assert len(combined_dataset) > len(dataset)
 
+        # Test full_extra_data_paths is NEVER subsampled by extra_sample_ratio
+        val_len = len(SciImageTableDataset(data_path=val_path))
+        full_extra_ds = SciImageTableDataset(
+            data_path=train_path,
+            extra_data_paths=[val_path],
+            extra_sample_ratio=0.0,
+            full_extra_data_paths=[val_path],
+            seed=42,
+        )
+        assert len(full_extra_ds) == len(dataset) + val_len
+
     finally:
         shutil.rmtree(temp_dir)
+
+
+def test_training_arguments_propagate_seed(tmp_path):
+    pytest.importorskip("transformers")
+    from src.training.trainer import build_training_arguments
+
+    args = build_training_arguments({
+        "seed": 2026,
+        "training": {"output_dir": str(tmp_path / "out")},
+    })
+    assert args.seed == 2026
+    assert args.data_seed == 2026

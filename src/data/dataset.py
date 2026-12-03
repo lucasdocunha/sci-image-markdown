@@ -43,6 +43,7 @@ class SciImageTableDataset(Dataset):
         max_image_resolution: Optional[int] = None,
         extra_data_paths: Optional[List[str]] = None,
         extra_sample_ratio: Optional[float] = None,
+        full_extra_data_paths: Optional[List[str]] = None,
         double_table_aug_prob: float = 0.0,
         seed: int = 42,
         **kwargs: Any,
@@ -134,6 +135,18 @@ class SciImageTableDataset(Dataset):
                     extra_candidates = shuffled[: min(target_k, len(shuffled))]
 
             self.records.extend(extra_candidates)
+
+        if full_extra_data_paths:
+            for extra_path in full_extra_data_paths:
+                if not extra_path:
+                    continue
+                if not os.path.exists(extra_path):
+                    raise FileNotFoundError(f"Extra training dataset file not found: {extra_path}")
+                extra_dir = os.path.dirname(os.path.abspath(extra_path))
+                for rec in read_jsonl(extra_path):
+                    rec_copy = dict(rec)
+                    rec_copy["_source_dir"] = extra_dir
+                    self.records.append(rec_copy)
 
     def __len__(self) -> int:
         return len(self.records)
