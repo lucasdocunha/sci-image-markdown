@@ -222,12 +222,13 @@ Avaliação executada com a **métrica oficial por painel da competição** ([ar
 
 | Posição / Modelo | Abordagem Principal | Backbone | Parâmetros | Hardware | Score Oficial (`weighted`) | RMS Oficial | TEDS Oficial | Δ vs Baseline (`35,97`) |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 🏆 **LightOnOCR-3-4B + Context (Hybrid — Nosso)** | **QLoRA + Contexto Completo + Recorte Híbrido** | **LightOnOCR-3-4B** | **~3.4B** | **GPU única (8–24 GB)** | **`42,42`** 🚀 | **`18,70`** 🏆 | **`66,14`** | **`+6,45`** |
-| 🚀 **LightOnOCR-3-4B + Context (Crop+Fallback — Nosso)** | QLoRA + Contexto Completo + Recorte Total + Fallback | LightOnOCR-3-4B | ~3.4B | GPU única | **`41,83`** | `18,10` | `65,55` | `+5,86` |
+| 🏆 **LightOnOCR-3-4B + Context (Hybrid, seed 123 — Nosso)** | **QLoRA + Contexto Completo + Recorte Híbrido** | **LightOnOCR-3-4B** | **~3.4B** | **GPU única (8–24 GB)** | **`42,59`** 🚀 | **`18,88`** 🏆 | **`66,30`** | **`+6,62`** |
+| 🏆 **LightOnOCR-3-4B + Context (Hybrid, média 3 seeds — Nosso)** | **QLoRA + Contexto Completo + Recorte Híbrido (seeds 42/123/2026)** | **LightOnOCR-3-4B** | **~3.4B** | **GPU única (8–24 GB)** | **`42,36 ± 0,34`** | **`18,74`** | `65,97` | **`+6,39`** |
+| 🚀 **LightOnOCR-3-4B + Context (Crop+Fallback, média 3 seeds — Nosso)** | QLoRA + Contexto Completo + Recorte Total + Fallback | LightOnOCR-3-4B | ~3.4B | GPU única | **`41,93 ± 0,36`** | `18,54` | `65,33` | `+5,96` |
 | 🥇 **1º Lugar Leaderboard: TeleOCR-VL** | Ensemble Heterogêneo + Sintéticos Massivos | Multi-VLM | Multi | Cluster Multi-GPU | **`41,81`** | `17,23` | **`66,39`** | `+5,84` |
 | 🎯 **LightOnOCR-3-4B + Context + Synth270 (Crop+Fallback — Nosso)** | QLoRA + Contexto + 270 Sintéticas (seeds 42 / 123) | LightOnOCR-3-4B | ~3.4B | GPU única | **`41,52`** | `17,77` | `65,27` | `+5,55` |
 | 🥈 **2º Lugar Leaderboard: VLMinators** | QLoRA + Injeção de Contexto do Artigo | Qwen2.5-VL-7B | ~7B | 16–24 GB VRAM | **`40,80`** | `17,29` | `64,31` | `+4,83` |
-| 📈 **LightOnOCR-3-4B + Context (Whole — Nosso)** | QLoRA + Contexto Completo (Figura Inteira) | LightOnOCR-3-4B | ~3.4B | GPU única | **`40,20`** | `17,12` | `63,27` | `+4,23` |
+| 📈 **LightOnOCR-3-4B + Context (Whole, média 3 seeds — Nosso)** | QLoRA + Contexto Completo (Figura Inteira) | LightOnOCR-3-4B | ~3.4B | GPU única | **`40,04 ± 0,25`** | `17,37` | `62,72` | `+4,07` |
 | 📈 **LightOnOCR-3-4B + Caption (Whole — Nosso)** | QLoRA + Legenda da Figura (CE Loss) | LightOnOCR-3-4B | ~3.4B | GPU única | **`38,84`** | `16,13` | `61,56` | `+2,87` |
 | 🥉 **3º Lugar Leaderboard: Ricoh_SRCB** | Decomposição por Painel (Crop) + Multi-VLM | Multi-VLM | ~7B–14B | Multi-GPU | **`38,67`** | `16,23` | `61,12` | `+2,70` |
 | ⚙️ **LightOnOCR-3-4B (Whole — Nosso)** | QLoRA + ICDAR Loss v3 (sem contexto) | LightOnOCR-3-4B | ~3.4B | GPU única | **`38,18`** | `15,73` | `60,62` | `+2,21` |
@@ -236,11 +237,11 @@ Avaliação executada com a **métrica oficial por painel da competição** ([ar
 | ⚙️ **Qwen2.5-VL-3B (Orig Res — Nosso)** | QLoRA + Resolução Nativa | Qwen2.5-VL-3B | ~3B | GPU única | **`34,83`** | `9,98` | `59,68` | `-1,14` |
 | ⚠️ **Modelo Base Zero-Shot** | Prompting Zero-Shot | Qwen2.5-VL-3B | ~3B | < 8 GB VRAM | **`31,08`** | `11,85` | `50,32` | `-4,89` |
 
-### Destaques da Nossa Solução (`42,42`)
-- **Supera o 1º lugar oficial (`41,81`) em `+0,61` pontos** usando um **único modelo compacto (~3.4B QLoRA)** em GPU única, com recorde absoluto de fidelidade numérica (**`RMS 18,70`** vs `17,23` do 1º lugar e `17,29` do 2º lugar).
+### Destaques da Nossa Solução (`42,59` pico / `42,36 ± 0,34` em 3 seeds)
+- **Supera o 1º lugar oficial (`41,81`) em todas as 3 seeds (`41,97`, `42,59`, `42,51`)**, com média **`42,36 ± 0,34`** (`+0,55` acima do 1º lugar; pico `+0,78`) usando um **único modelo compacto (~3.4B QLoRA)** em GPU única e recorde absoluto de fidelidade numérica (**`RMS 18,88`** pico / **`18,74`** médio vs `17,23` do 1º lugar e `17,29` do 2º lugar).
 - **Combinação de duas estratégias complementares:**
-  1. **Injeção de Contexto Completo (`Title + Domain + Figure Type + Caption`)** no treino e na inferência (`38,18 → 40,20`).
-  2. **Inferência Multi-Painel Híbrida (`evaluate_panels.py --mode hybrid`):** preserva a leitura da figura inteira nos painéis já extraídos (mantendo eixos X compartilhados e legendas) e recorta por `bbox` **apenas os painéis vazios** (`40,20 → 42,42`, superando também o recorte total com fallback `41,83` em precisão e velocidade).
+  1. **Injeção de Contexto Completo (`Title + Domain + Figure Type + Caption`)** no treino e na inferência (`38,18 → 40,04 ± 0,25` na figura inteira).
+  2. **Inferência Multi-Painel Híbrida (`evaluate_panels.py --mode hybrid`):** preserva a leitura da figura inteira nos painéis já extraídos (mantendo eixos X compartilhados e legendas) e recorta por `bbox` **apenas os painéis vazios** (`40,04 → 42,36 ± 0,34`, superando também o recorte total com fallback `41,93 ± 0,36` em precisão e velocidade).
 
 👉 Consulte a tabela consolidada completa em [`data/resultados_pro_slide/README.md`](data/resultados_pro_slide/README.md) e o relatório técnico detalhado em [`docs/BENCHMARK_RESULTS.md`](docs/BENCHMARK_RESULTS.md).
 

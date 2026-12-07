@@ -10,6 +10,96 @@ OUT_DIR = BASE_DIR / "data" / "resultados_pro_slide"
 
 CHECKPOINTS = [
     {
+        "id": "lightonocr_3_4b_context_ce_seed42_crop",
+        "display_name": "LightOnOCR-3-4B + Context (seed 42, Crop+Fallback)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_context_ce_seed42_hybrid",
+        "display_name": "LightOnOCR-3-4B + Context (seed 42, Hybrid)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_context_ce_seed42",
+        "display_name": "LightOnOCR-3-4B + Context (seed 42, Whole)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_context_ce_seed123_crop",
+        "display_name": "LightOnOCR-3-4B + Context (seed 123, Crop+Fallback)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_context_ce_seed123_hybrid",
+        "display_name": "LightOnOCR-3-4B + Context (seed 123, Hybrid)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_context_ce_seed123",
+        "display_name": "LightOnOCR-3-4B + Context (seed 123, Whole)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_context_ce_seed2026_crop",
+        "display_name": "LightOnOCR-3-4B + Context (seed 2026, Crop+Fallback)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_context_ce_seed2026_hybrid",
+        "display_name": "LightOnOCR-3-4B + Context (seed 2026, Hybrid)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_context_ce_seed2026",
+        "display_name": "LightOnOCR-3-4B + Context (seed 2026, Whole)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_hybrid_context_synth324_ce_seed42_crop",
+        "display_name": "LightOnOCR-3-4B + HybridBBox + Context + Synth324 (seed 42, Crop+Fallback)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_hybrid_context_synth324_ce_seed42_hybrid",
+        "display_name": "LightOnOCR-3-4B + HybridBBox + Context + Synth324 (seed 42, Hybrid)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_hybrid_context_synth324_ce_seed42",
+        "display_name": "LightOnOCR-3-4B + HybridBBox + Context + Synth324 (seed 42, Whole)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_hybrid_context_synth324_ce_seed123_crop",
+        "display_name": "LightOnOCR-3-4B + HybridBBox + Context + Synth324 (seed 123, Crop+Fallback)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_hybrid_context_synth324_ce_seed123_hybrid",
+        "display_name": "LightOnOCR-3-4B + HybridBBox + Context + Synth324 (seed 123, Hybrid)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_hybrid_context_synth324_ce_seed123",
+        "display_name": "LightOnOCR-3-4B + HybridBBox + Context + Synth324 (seed 123, Whole)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_hybrid_context_synth324_ce_seed2026_crop",
+        "display_name": "LightOnOCR-3-4B + HybridBBox + Context + Synth324 (seed 2026, Crop+Fallback)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_hybrid_context_synth324_ce_seed2026_hybrid",
+        "display_name": "LightOnOCR-3-4B + HybridBBox + Context + Synth324 (seed 2026, Hybrid)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_hybrid_context_synth324_ce_seed2026",
+        "display_name": "LightOnOCR-3-4B + HybridBBox + Context + Synth324 (seed 2026, Whole)",
+        "local_target": "-",
+    },
+    {
         "id": "lightonocr_3_4b_context_synth270_ce_seed42_crop",
         "display_name": "LightOnOCR-3-4B + Context + Synth270 (seed 42, Crop+Fallback)",
         "local_target": "-",
@@ -209,13 +299,14 @@ def main():
         "",
         "- **`Whole` (Figura Inteira):** envia a figura completa de uma só vez ao modelo. Em figuras com muitos painéis `(a), (b), (c)...`, o modelo ocasionalmente pula painéis (no `LightOnOCR-3-4B + Context`, 32 de 605 painéis ficaram sem tabela e receberam nota `0`, resultando em `40,20`).",
         "- **`Crop+Fallback` (Recorte em Tudo + Fallback):** recorta **todos** os painéis da figura pelo `bbox` do metadata e prediz cada painel isoladamente com o contexto do artigo, juntando depois as tabelas por `panel_id`. No split de teste existem **10 painéis** (em 6 figuras) cujo `bbox` está ausente ou com `panel_id` trocado no metadata (no recorte puro eles zerariam); o **fallback** reaproveita automaticamente a predição da figura inteira (`Whole`) para esses painéis sem `bbox` ou para qualquer recorte sem tabela válida (`40,20 → 41,83`).",
-        "- **`Hybrid` (Figura Inteira + Recorte apenas nos Painéis Vazios — melhor resultado: `42,42`):** mantém todas as tabelas já extraídas na inferência de figura inteira (preservando eixos X compartilhados e legendas entre painéis) e executa o recorte por `bbox` **somente nos painéis que ficaram vazios** (apenas 51 painéis em 26 figuras no modelo de `40,20`, ~3 min de inferência vs ~1h30 do recorte completo). Une o ganho de cobertura do recorte sem perder a precisão numérica da figura inteira (`RMS 18,70`, `TEDS 66,14`, **+0,61 acima do 1º lugar do leaderboard `41,81`**).",
+        "- **`Hybrid` (Figura Inteira + Recorte apenas nos Painéis Vazios — melhor resultado: `42,59`, média 3 seeds: `42,36 ± 0,34`):** mantém todas as tabelas já extraídas na inferência de figura inteira (preservando eixos X compartilhados e legendas entre painéis) e executa o recorte por `bbox` **somente nos painéis que ficaram vazios** (~3–6 min de inferência vs ~1h30 do recorte completo). Une o ganho de cobertura do recorte sem perder a precisão numérica da figura inteira (pico **`42,59`**, `RMS 18,88`, `TEDS 66,30` na `seed 123` — **+0,78 acima do 1º lugar do leaderboard `41,81`**).",
         "",
         "### Principais Achados Experimentais",
         "",
-        "1. **Injeção de Contexto Completo (`Title + Domain + Figure Type + Caption`)** elevou a figura inteira de `38,18` → `40,20` (+2,02).",
-        "2. **Recorte Híbrido + Contexto** elevou de `40,20` → **`42,42`** (+2,22), superando o 1º lugar do leaderboard (`41,81`) e também o modo `Crop+Fallback` (`41,83`, +0,59).",
-        "3. **Experimento com 270 sintéticas adicionais (`Synth270`, 3 seeds):** sem contexto nas imagens sintéticas (e todas single-panel), a nota de figura inteira caiu levemente (`40,20 → 38,29 / 38,92`), mas o recorte recuperou forte (`41,52` idêntico em `seed 42` e `seed 123` no `Crop+Fallback`). Próximo passo natural: incluir contexto sintético (`Title / Domain / Figure Type / Caption`) nas novas imagens sintéticas para alinhar com o prompt do treino.",
+        "1. **Injeção de Contexto Completo (`Title + Domain + Figure Type + Caption`)** elevou a figura inteira de `38,18` → `40,20` (+2,02; média 3 seeds: `40,04 ± 0,25`).",
+        "2. **Recorte Híbrido + Contexto (validação em 3 seeds: `42`, `123`, `2026`):** atingiu **`41,97`**, **`42,59`** (novo recorde) e **`42,51`**, com média **`42,36 ± 0,34`** (**+0,55 acima do 1º lugar `41,81`**, com todas as 3 seeds acima do 1º lugar e `+1,51` de vantagem média em RMS: `18,74` vs `17,23`). Até a média do `Crop+Fallback` (`41,93 ± 0,36`) superou o 1º lugar.",
+        "3. **Experimento com 270 sintéticas adicionais (`Synth270`, 3 seeds):** sem contexto nas imagens sintéticas (e todas single-panel), a nota de figura inteira caiu levemente (`40,04 → 38,56 ± 0,33`), mas o recorte recuperou forte (`41,22 ± 0,52` no `Crop+Fallback`, pico `41,52`).",
+        "4. **Experimento unificado com Treino Híbrido (843 recortes `bbox` + 324 sintéticas com contexto sintético alinhado, `HybridBBox + Context + Synth324`, 3 seeds):** atingiu `40,10 ± 0,57` no `Hybrid` (pico `40,67`, `RMS 17,96` na `seed 2026`). A análise de `eval_loss` mostrou overfitting após a época 1 (`0,372 → 0,395 → 0,421` em 3 épocas sobre 1.890 amostras) e diluição das figuras multi-painel no treino (`16,3%`), confirmando que aplicar o recorte híbrido **apenas na inferência** sobre o modelo treinado nos dados reais com contexto é a estratégia superior.",
         "",
         "---",
         "*Gerado automaticamente pelo pipeline de avaliação oficial.*",
