@@ -59,7 +59,7 @@ def main(config: str, model_config: str, training_config: str, seed: int, output
         if not os.path.exists(synth_train_file):
             raise FileNotFoundError(
                 f"Synthetic train file not found: {synth_train_file}. "
-                "Generate it with scripts/generate_synthetic_v2.py (see docs/guia_dados_sinteticos)."
+                "Generate it with scripts/generate_synthetic_v3.py (see docs/guia_dados_sinteticos)."
             )
         extra_train_paths.append(synth_train_file)
         logger.info(f"Including sampled synthetic training dataset: {synth_train_file}")

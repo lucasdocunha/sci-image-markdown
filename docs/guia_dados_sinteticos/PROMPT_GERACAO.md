@@ -12,7 +12,7 @@ A cada chamada, preencha os campos entre chaves:
 | `{ID_START}` | primeiro número de usecase livre |
 | `{EXEMPLOS}` | 2 a 4 linhas completas do `train_with_context.jsonl` (com `context`, sem `~` ou anotações nas células) |
 
-As cotas por tipo e painéis estão na seção 2 do [README](./README.md). O gerador procedural [`scripts/generate_synthetic_v2.py`](../../scripts/generate_synthetic_v2.py) aplica as mesmas regras sem LLM.
+As cotas por tipo e painéis estão na seção 2 do [README](./README.md). O gerador procedural [`scripts/generate_synthetic_v3.py`](../../scripts/generate_synthetic_v3.py) aplica as mesmas regras sem LLM.
 
 ---
 

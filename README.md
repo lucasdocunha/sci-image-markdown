@@ -34,7 +34,7 @@ Score oficial = `0,5 × RMS + 0,5 × TEDS`, por painel, no teste (373 figuras, 6
 
 Formato JSONL (`data/processed/*_with_context.jsonl`): `id`, `image`, `table` (uma tabela Markdown por painel, separadas por linha em branco) e `context`.
 
-Dados sintéticos: [`docs/guia_dados_sinteticos/`](docs/guia_dados_sinteticos/README.md) (guia, prompt de geração e gerador `scripts/generate_synthetic_v2.py`).
+Dados sintéticos: [`docs/guia_dados_sinteticos/`](docs/guia_dados_sinteticos/README.md) (guia, prompt de geração e gerador `scripts/generate_synthetic_v3.py`).
 
 ## Uso
 

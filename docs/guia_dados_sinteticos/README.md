@@ -5,11 +5,12 @@ Como gerar sintéticos compatíveis com a melhor receita (`LightOnOCR-3-4B + Con
 | Arquivo | Para quê |
 | :--- | :--- |
 | [`PROMPT_GERACAO.md`](PROMPT_GERACAO.md) | Prompt para gerar com LLM (quantidade e layout de painéis fixos por chamada) |
-| [`scripts/generate_synthetic_v2.py`](../../scripts/generate_synthetic_v2.py) | Gerador procedural com as mesmas regras (gerou `data/synthetic_v2_500`) |
+| [`scripts/generate_synthetic_v3.py`](../../scripts/generate_synthetic_v3.py) | Gerador procedural com as mesmas regras (gerou `data/synthetic_v3_2000`) |
 | [`validar_sintetico.py`](validar_sintetico.py) | Valida o JSONL antes do treino |
 | [`template_config_treino.yaml`](template_config_treino.yaml) | Config de treino base |
 | [`exemplos_sinteticos/`](exemplos_sinteticos/) | 2 amostras padrão-ouro |
 | [`exemplos_reais/`](exemplos_reais/) | Figuras reais do treino por tipo prioritário |
+| [`AMOSTRAS.md`](AMOSTRAS.md) | 6 amostras do lote `synthetic_v3_2000` |
 
 ---
 
@@ -141,19 +142,22 @@ Vários gabaritos reais têm problemas (grade fictícia com zeros, `~`, texto na
 **Procedural:**
 
 ```bash
-python scripts/generate_synthetic_v2.py --out data/synthetic_v2_500 --total 500 --seed 2026
+python scripts/generate_synthetic_v3.py --out data/synthetic_v3_2000 --total 2000 --seed 2026
 ```
 
-Lote atual, `data/synthetic_v2_500` (ids `10001` a `10500`):
-- 500 figuras, das quais 223 multi-painel (44,6%);
-- 347 ALD e 153 ALE;
-- 450 experimentais e 50 de simulação;
-- cotas da seção 2 multiplicadas por 2,5.
+Lote atual, `data/synthetic_v3_2000` (ids `20001` a `22000`, gerado em cerca de 5 min):
+- 2000 figuras, das quais 900 multi-painel (45%);
+- 1373 ALD e 627 ALE; 1762 experimentais e 238 de simulação;
+- cotas da seção 2 multiplicadas por 10;
+- 2000 títulos e 2000 legendas únicos, sem números da tabela na legenda;
+- picos, espécies, propriedades e unidades coerentes com o material e o processo (seção "Physical consistency" do prompt).
+
+Exemplos com figura, contexto e tabela: [`AMOSTRAS.md`](AMOSTRAS.md).
 
 ## 7. Validar e treinar
 
 ```bash
-python docs/guia_dados_sinteticos/validar_sintetico.py --jsonl data/synthetic_v2_500/train_with_context.jsonl
+python docs/guia_dados_sinteticos/validar_sintetico.py --jsonl data/synthetic_v3_2000/train_with_context.jsonl
 ```
 
 1. Copie o `template_config_treino.yaml` para `configs/training/` e ajuste os caminhos.
