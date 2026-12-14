@@ -57,14 +57,12 @@ def main(config: str, model_config: str, training_config: str, seed: int, output
     synth_train_file = data_cfg.get("synthetic_train_file")
     if synth_train_file:
         if not os.path.exists(synth_train_file):
-            synth_dir = os.path.dirname(synth_train_file) or "data/synthetic"
-            synth_num = int(data_cfg.get("synthetic_num_samples", 400))
-            logger.info(f"Synthetic train file not found at {synth_train_file}. Generating {synth_num} synthetic samples in {synth_dir}...")
-            from generate_synthetic_dataset import generate_dataset
-            generate_dataset(synth_dir, num_samples=synth_num, seed=run_seed, overwrite=True)
-        if os.path.exists(synth_train_file):
-            extra_train_paths.append(synth_train_file)
-            logger.info(f"Including sampled synthetic training dataset: {synth_train_file}")
+            raise FileNotFoundError(
+                f"Synthetic train file not found: {synth_train_file}. "
+                "Generate it with scripts/generate_synthetic_v2.py (see docs/guia_dados_sinteticos)."
+            )
+        extra_train_paths.append(synth_train_file)
+        logger.info(f"Including sampled synthetic training dataset: {synth_train_file}")
 
     double_aug_prob = float(data_cfg.get("double_table_aug_prob", 0.02))
     synth_ratio_raw = data_cfg.get("synthetic_sample_ratio", 0.02)

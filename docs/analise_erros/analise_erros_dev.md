@@ -159,7 +159,7 @@ As categorias de erro partiram do diagnóstico do 7B, e os padrões batem (grade
 .venv/bin/python analyze_errors.py --metadata data/raw/validation_metadata.jsonl --repo-predictions outputs/analise_erros/lora3b/predictions.jsonl --out-dir outputs/analise_erros/lora3b
 ```
 
-O `panels.csv` gerado tem uma linha por painel, com nota, categorias e tamanho das tabelas. O plano completo está em `docs/plano_analise_erros.md`.
+O `panels.csv` gerado tem uma linha por painel, com nota, categorias e tamanho das tabelas. O plano completo está em `docs/legacy/plano_analise_erros.md`.
 
 ---
 
