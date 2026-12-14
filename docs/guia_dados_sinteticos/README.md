@@ -373,3 +373,20 @@ python -u train.py \
   --seed 42
 ```
 3. Compare sempre no modo **`Hybrid`** contra a nossa média de referência **`42.36 ± 0.34`** (e verifique se o `eval_loss` não divergiu após a época 1).
+
+---
+
+## 7. Prompt de geração e lote `synthetic_v2_500`
+
+- **Prompt padrão (LLM):** [`PROMPT_GERACAO.md`](./PROMPT_GERACAO.md). Recebe a quantidade `{N}` e o layout exato dos painéis `{PANEL_SPEC}` e gera o `context` completo (título, domínio, tipo e legenda sem vazamento numérico).
+- **Gerador procedural:** [`scripts/generate_synthetic_v2.py`](../../scripts/generate_synthetic_v2.py). Aplica as mesmas regras do prompt, com tabela e figura construídas a partir dos mesmos arrays.
+- **Lote gerado:** `data/synthetic_v2_500/train_with_context.jsonl`, 500 figuras (seed `2026`, ids `10001–10500`):
+  - 223 figuras multi-painel (44,6%), de 2 a 4 painéis, 30% delas com tipos mistos;
+  - 347 ALD / 153 ALE; 450 experimental / 50 simulação (DFT e reator);
+  - cotas da seção 2 multiplicadas por 2,5; 500 legendas únicas, sem números da tabela.
+
+```bash
+python scripts/generate_synthetic_v2.py --out data/synthetic_v2_500 --total 500 --seed 2026
+```
+
+Para treinar, use a **Opção B** do template (`extra_train_files`). A Opção A (`synthetic_sample_ratio`) prioriza as amostras multi-tabela e distorce a proporção de 45%.
