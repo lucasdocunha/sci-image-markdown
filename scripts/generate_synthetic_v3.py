@@ -12,7 +12,7 @@ docs/guia_dados_sinteticos/PROMPT_GERACAO.md, incluindo a seção "Physical cons
 - legenda sem números da tabela e frases finais coerentes com o que foi desenhado.
 
 Uso:
-    python scripts/generate_synthetic_v3.py --out data/synthetic_v3_2000 --total 2000 --seed 2026
+    python scripts/generate_synthetic_v3.py --out data/synthetic_v3_5000 --total 5000 --seed 2026
 """
 from __future__ import annotations
 
@@ -849,7 +849,9 @@ PURPOSE = ["for Gate Dielectric Applications", "for Diffusion Barrier Layers", "
 
 ALE_APP = ["for Logic Devices", "for 3D NAND", "for Gate-All-Around Transistors", "for Photonic Devices",
            "for Advanced Patterning", "for Power Electronics", "for Quantum Devices", "for MEMS Fabrication",
-           "for High-Aspect-Ratio Structures", "for Interconnect Scaling"]
+           "for High-Aspect-Ratio Structures", "for Interconnect Scaling", "for FinFET Fabrication",
+           "for Self-Aligned Patterning", "for 2D Material Devices", "for Optoelectronics",
+           "for Nanoscale Device Fabrication"]
 ETCH_MASKS = ["SiO2", "Si3N4", "Al2O3", "Photoresist", "TiN Hard Masks", "Si", "HfO2"]
 ETCH_WAFERS = ["300 mm Wafers", "Patterned Trenches", "Fin Structures", "Nanowire Arrays", "Blanket Films"]
 
@@ -862,11 +864,23 @@ def make_title(ctx: Ctx, layout: List[str]) -> str:
             pats = [f"First-Principles Study of {p1} and {p2} Surface Reactions in {f} {'Atomic Layer Deposition' if ctx.ald else 'Atomic Layer Etching'}",
                     f"Density Functional Theory Insights into the {'Growth' if ctx.ald else 'Etch'} Mechanism of {f} Using {p1}",
                     f"Reaction Pathways of {p1} on {f} Surfaces: A DFT and Kinetic Modeling Study",
-                    f"Atomistic Simulation of {'Precursor Chemisorption' if ctx.ald else 'Surface Modification'} During {f} {'ALD' if ctx.ald else 'ALE'}"]
+                    f"Atomistic Simulation of {'Precursor Chemisorption' if ctx.ald else 'Surface Modification'} During {f} {'ALD' if ctx.ald else 'ALE'}",
+                    f"Ab Initio Energetics of {p1} {'Adsorption' if ctx.ald else 'Surface Modification'} on {f} Surfaces",
+                    f"Mechanistic Insights into {p2}-Driven {'Ligand Exchange' if ctx.ald else 'Volatile Product Formation'} on {f} from DFT",
+                    f"Computational Study of the {'First Half-Cycle' if ctx.ald else 'Modification Step'} of {f} {'ALD' if ctx.ald else 'ALE'} with {p1}",
+                    f"Energy Landscape of {p1}/{p2} Surface Chemistry in {f} {'Atomic Layer Deposition' if ctx.ald else 'Atomic Layer Etching'}",
+                    f"DFT Investigation of Reaction Barriers for {p1} on {f} Grown on {ctx.sub}",
+                    f"Thermodynamic and Kinetic Analysis of {f} {'ALD' if ctx.ald else 'ALE'} Reactions Using {p1} and {p2}",
+                    f"Elementary Reaction Steps of {p1} on {f}: A Density Functional Theory Study",
+                    f"Modeling Surface Intermediates in the {'Atomic Layer Deposition' if ctx.ald else 'Atomic Layer Etching'} of {f} with {p2}"]
         else:
             pats = [f"Reactor-Scale Modeling of {f} {'Atomic Layer Deposition' if ctx.ald else 'Atomic Layer Etching'} from {p1} and {p2}",
                     f"Kinetic Modeling of Self-Limiting {p1} Reactions in {f} {'ALD' if ctx.ald else 'ALE'}",
-                    f"Simulation of Precursor Transport and Surface Kinetics for {f} {'Deposition' if ctx.ald else 'Etching'}"]
+                    f"Simulation of Precursor Transport and Surface Kinetics for {f} {'Deposition' if ctx.ald else 'Etching'}",
+                    f"Numerical Study of {p1} Dose and Purge Times in {f} {'Atomic Layer Deposition' if ctx.ald else 'Atomic Layer Etching'}",
+                    f"Multiscale Modeling of {f} {'ALD' if ctx.ald else 'ALE'} on {ctx.sub} with {p1} and {p2}",
+                    f"Predicting {'Growth per Cycle' if ctx.ald else 'Etch per Cycle'} of {f} with a Surface Kinetic Model for {p1}",
+                    f"Computational Fluid Dynamics of {p1} Delivery in {f} {'Deposition' if ctx.ald else 'Etching'} Reactors"]
         return r.choice(pats)
     if ctx.ald:
         mode = {"PEALD": "Plasma-Enhanced Atomic Layer Deposition", "thermal ALD": r.choice(["Atomic Layer Deposition", "Thermal Atomic Layer Deposition"])}[ctx.process]
@@ -877,7 +891,16 @@ def make_title(ctx: Ctx, layout: List[str]) -> str:
                 f"Conformal {f} Coatings by {mode} with {p1} and {p2}",
                 f"In Situ Study of {f} Growth During {mode} on {ctx.sub}",
                 f"{f} Films Grown by {mode}: Process Window, Impurities and Crystallinity",
-                f"Tuning the Properties of {f} via {p2}-Based {mode} {r.choice(PURPOSE)}"]
+                f"Tuning the Properties of {f} via {p2}-Based {mode} {r.choice(PURPOSE)}",
+                f"{mode} of {f} on {ctx.sub} {r.choice(PURPOSE)}",
+                f"Nucleation and Growth of {f} by {mode} with {p1} on {ctx.sub}",
+                f"Impurity Content and Density of {mode} {f} from {p1} and {p2} {r.choice(PURPOSE)}",
+                f"Growth per Cycle and Saturation Behavior of {f} {mode} Using {p1} on {ctx.sub}",
+                f"Optical and Electrical Properties of {f} Films Grown by {mode} {r.choice(PURPOSE)}",
+                f"Thickness-Dependent Properties of {mode} {f} on {ctx.sub} {r.choice(PURPOSE)}",
+                f"Comparison of {p1} and {p2} Chemistry in {mode} of {f} {r.choice(PURPOSE)}",
+                f"Interface Formation Between {f} and {ctx.sub} During {mode} with {p1}",
+                f"Stoichiometry Control in {mode} {f} Films Using {p2} {r.choice(PURPOSE)}"]
     else:
         kind = "Plasma" if ctx.plasma else "Thermal"
         pats = [f"{kind} Atomic Layer Etching of {f} Using Sequential {p1} and {p2} Exposures",
@@ -894,7 +917,17 @@ def make_title(ctx: Ctx, layout: List[str]) -> str:
                 f"{kind} Atomic Layer Etching of {f} on {r.choice(ETCH_WAFERS)}: Uniformity and Surface Roughness",
                 f"Precise Thickness Control of {f} Films by {kind} Atomic Layer Etching {r.choice(ALE_APP)}",
                 f"Role of the {p2} Step in {kind} Atomic Layer Etching of {f}",
-                f"Synergy and Etch Kinetics in {kind} Atomic Layer Etching of {f} {r.choice(ALE_APP)}"]
+                f"Synergy and Etch Kinetics in {kind} Atomic Layer Etching of {f} {r.choice(ALE_APP)}",
+                f"{kind} Atomic Layer Etching of {f} on {r.choice(ETCH_WAFERS)} {r.choice(ALE_APP)}",
+                f"Etch Per Cycle and Surface Roughness of {f} in {kind} Atomic Layer Etching with {p1} and {p2}",
+                f"Selective Removal of {f} Over {r.choice(ETCH_MASKS)} by {p1}/{p2} Atomic Layer Etching {r.choice(ALE_APP)}",
+                f"Process Window of {kind} Atomic Layer Etching of {f} on {r.choice(ETCH_WAFERS)}",
+                f"Surface Chemistry of {p1} Modification During {kind} Atomic Layer Etching of {f} {r.choice(ALE_APP)}",
+                f"In Situ Monitoring of {f} {kind} Atomic Layer Etching on {r.choice(ETCH_WAFERS)}",
+                f"Damage-Free {kind} Atomic Layer Etching of {f} {r.choice(ALE_APP)}",
+                f"Anisotropic {kind} Atomic Layer Etching of {f} Masked by {r.choice(ETCH_MASKS)}",
+                f"Etch Rate Saturation in {p1}-Based Atomic Layer Etching of {f} on {r.choice(ETCH_WAFERS)}",
+                f"Effect of {p2} Exposure on the {kind} Atomic Layer Etching of {f} {r.choice(ALE_APP)}"]
     return r.choice(pats)
 
 
@@ -979,9 +1012,13 @@ def build_plan(total: int, r: random.Random):
             continue
         n = r.choices([2, 3, 4], weights=[0.6, 0.25, 0.15])[0]
         same = min(MAX_SAME[t], n) if r.random() < 0.6 else 1
-        lay = [t] * same + [r.choice(COMPANIONS[t]) for _ in range(n - same)]
-        if len(lay) == 1:
-            lay.append(r.choice(COMPANIONS[t]))
+        lay = [t] * same
+        while len(lay) < max(n, 2):
+            # respeita MAX_SAME também nos companheiros (ex.: no máximo 2 "multi spectra chart" por figura)
+            opts = [c for c in COMPANIONS[t] if lay.count(c) < MAX_SAME[c]]
+            if not opts:
+                break
+            lay.append(r.choice(opts))
         out.append(lay)
     return out
 
@@ -999,10 +1036,10 @@ def make_ctx(r: random.Random, layout: List[str], domain: str) -> Ctx:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="data/synthetic_v3_2000")
-    ap.add_argument("--total", type=int, default=2000)
+    ap.add_argument("--out", default="data/synthetic_v3_5000")
+    ap.add_argument("--total", type=int, default=5000)
     ap.add_argument("--seed", type=int, default=2026)
-    ap.add_argument("--id-start", type=int, default=20001)
+    ap.add_argument("--id-start", type=int, default=30001)
     ap.add_argument("--ale-frac", type=float, default=0.30)
     args = ap.parse_args()
     r = random.Random(args.seed)

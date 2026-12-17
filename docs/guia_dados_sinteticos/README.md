@@ -5,7 +5,7 @@ Como gerar sintéticos compatíveis com a melhor receita (`LightOnOCR-3-4B + Con
 | Arquivo | Para quê |
 | :--- | :--- |
 | [`PROMPT_GERACAO.md`](PROMPT_GERACAO.md) | Prompt para gerar com LLM (quantidade e layout de painéis fixos por chamada) |
-| [`scripts/generate_synthetic_v3.py`](../../scripts/generate_synthetic_v3.py) | Gerador procedural com as mesmas regras (gerou `data/synthetic_v3_2000`) |
+| [`scripts/generate_synthetic_v3.py`](../../scripts/generate_synthetic_v3.py) | Gerador procedural com as mesmas regras (gerou `data/synthetic_v3_2000` e `data/synthetic_v3_5000`) |
 | [`validar_sintetico.py`](validar_sintetico.py) | Valida o JSONL antes do treino |
 | [`template_config_treino.yaml`](template_config_treino.yaml) | Config de treino base |
 | [`exemplos_sinteticos/`](exemplos_sinteticos/) | 2 amostras padrão-ouro |
@@ -142,10 +142,21 @@ Vários gabaritos reais têm problemas (grade fictícia com zeros, `~`, texto na
 **Procedural:**
 
 ```bash
-python scripts/generate_synthetic_v3.py --out data/synthetic_v3_2000 --total 2000 --seed 2026
+python scripts/generate_synthetic_v3.py --out data/synthetic_v3_5000 --total 5000 --seed 2026 --id-start 30001
 ```
 
-Lote atual, `data/synthetic_v3_2000` (ids `20001` a `22000`, gerado em cerca de 5 min):
+Lote atual, `data/synthetic_v3_5000` (ids `30001` a `35000`, gerado em cerca de 16 min):
+- 5000 figuras, das quais 2250 multi-painel (45%);
+- 3515 ALD e 1485 ALE; 4438 experimentais e 562 de simulação;
+- cotas da seção 2 multiplicadas por 25;
+- 5000 títulos e 5000 legendas únicos, sem números da tabela na legenda;
+- mesmas regras de coerência física do lote de 2000.
+
+Para chegar a 5000 o gerador ganhou duas mudanças: o planejador de layouts respeita o limite de painéis iguais também nos painéis companheiros (antes podia pedir, por exemplo, 3 "multi spectra chart" numa figura de simulação, que não tem como gerar), e há mais modelos de título, porque com 5000 figuras os títulos únicos de ALE se esgotavam.
+
+5000 sintéticas é bem mais que as 100 a 200 recomendadas na seção 2 para as 723 reais. Use o lote como reservatório e sorteie um subconjunto para cada experimento, mantendo os 45% de multi-painel.
+
+Lote anterior, `data/synthetic_v3_2000` (ids `20001` a `22000`, gerado em cerca de 5 min):
 - 2000 figuras, das quais 900 multi-painel (45%);
 - 1373 ALD e 627 ALE; 1762 experimentais e 238 de simulação;
 - cotas da seção 2 multiplicadas por 10;
@@ -157,7 +168,7 @@ Exemplos com figura, contexto e tabela: [`AMOSTRAS.md`](AMOSTRAS.md).
 ## 7. Validar e treinar
 
 ```bash
-python docs/guia_dados_sinteticos/validar_sintetico.py --jsonl data/synthetic_v3_2000/train_with_context.jsonl
+python docs/guia_dados_sinteticos/validar_sintetico.py --jsonl data/synthetic_v3_5000/train_with_context.jsonl
 ```
 
 1. Copie o `template_config_treino.yaml` para `configs/training/` e ajuste os caminhos.
