@@ -321,8 +321,15 @@ def load_model_and_processor(
         model = AutoModelForImageTextToText.from_pretrained(model_name, **kwargs)
 
     if adapter_path:
-        logger.info(f"Loading trained LoRA adapter from: {adapter_path}")
-        model = PeftModel.from_pretrained(model, adapter_path)
+        if is_training and bnb_config is not None:
+            model = prepare_model_for_kbit_training(
+                model,
+                use_gradient_checkpointing=cfg.get("training", {}).get("gradient_checkpointing", True),
+            )
+        logger.info(f"Loading trained LoRA adapter from: {adapter_path} (is_trainable={is_training})")
+        model = PeftModel.from_pretrained(model, adapter_path, is_trainable=is_training)
+        if is_training:
+            model.print_trainable_parameters()
     elif is_training and cfg.get("training", {}).get("method") in ["qlora", "lora"]:
         if bnb_config is not None:
             model = prepare_model_for_kbit_training(

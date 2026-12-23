@@ -19,7 +19,8 @@ logger = setup_logger("train")
 @click.option("--training-config", default=None, help="Optional training override configuration YAML.")
 @click.option("--seed", default=None, type=int, help="Optional random seed override (seeds Python, NumPy, PyTorch, LoRA init, and DataLoader).")
 @click.option("--output-dir", default=None, help="Optional training.output_dir override.")
-def main(config: str, model_config: str, training_config: str, seed: int, output_dir: str):
+@click.option("--init-adapter", default=None, help="Optional pretrained LoRA adapter path to initialize trainable weights from (2-stage fine-tuning).")
+def main(config: str, model_config: str, training_config: str, seed: int, output_dir: str, init_adapter: str):
     """Fine-tunes a Vision-Language Model on Sci-Image Task 2."""
     from transformers import set_seed
 
@@ -105,8 +106,13 @@ def main(config: str, model_config: str, training_config: str, seed: int, output
         except FileNotFoundError:
             logger.warning(f"Validation file {val_file} not found. Skipping eval dataset.")
 
-    # Load model and processor
-    model, processor = load_model_and_processor(cfg, is_training=True)
+    # Load model and processor (optionally initializing trainable LoRA weights from a Stage-1 adapter)
+    init_adapter_path = init_adapter or cfg.get("model", {}).get("init_adapter_path")
+    if init_adapter_path:
+        if not os.path.exists(init_adapter_path):
+            raise FileNotFoundError(f"Initial LoRA adapter not found: {init_adapter_path}")
+        logger.info(f"Initializing trainable LoRA adapter from: {init_adapter_path}")
+    model, processor = load_model_and_processor(cfg, is_training=True, adapter_path=init_adapter_path)
 
     # Initialize and run trainer
     trainer = SciImageTableTrainer(
