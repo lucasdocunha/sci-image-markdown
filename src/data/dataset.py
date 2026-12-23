@@ -43,6 +43,8 @@ class SciImageTableDataset(Dataset):
         max_image_resolution: Optional[int] = None,
         extra_data_paths: Optional[List[str]] = None,
         extra_sample_ratio: Optional[float] = None,
+        extra_max_samples: Optional[int] = None,
+        extra_sampling_mode: str = "priority",
         full_extra_data_paths: Optional[List[str]] = None,
         double_table_aug_prob: float = 0.0,
         seed: int = 42,
@@ -116,23 +118,69 @@ class SciImageTableDataset(Dataset):
                         rec_copy["_source_dir"] = extra_dir
                         extra_candidates.append(rec_copy)
 
-            if extra_sample_ratio is not None and extra_candidates:
-                if extra_sample_ratio <= 0.0:
-                    extra_candidates = []
-                elif extra_sample_ratio < 1.0:
-                    target_k = max(1, int(round(len(base_records) * float(extra_sample_ratio))))
-                    # Prioritize multi-table and multi-column (>=3 cols) synthetic samples for TEDS structure diversity
-                    def _struct_priority(r: Dict[str, Any]) -> Tuple[int, int]:
-                        tbl = str(r.get("table", r.get("markdown", "")))
-                        is_multi = 1 if "\n\n|" in tbl else 0
-                        first_ln = tbl.strip().split("\n")[0] if tbl.strip() else ""
-                        n_cols = max(0, len(first_ln.split("|")) - 2)
-                        return (is_multi, 1 if n_cols >= 3 else 0)
+            if extra_candidates:
+                if extra_max_samples is not None:
+                    target_k = max(0, int(extra_max_samples))
+                elif extra_sample_ratio is not None:
+                    if extra_sample_ratio <= 0.0:
+                        target_k = 0
+                    elif extra_sample_ratio < 1.0:
+                        target_k = max(1, int(round(len(base_records) * float(extra_sample_ratio))))
+                    else:
+                        target_k = len(extra_candidates)
+                else:
+                    target_k = len(extra_candidates)
 
-                    shuffled = list(extra_candidates)
-                    self.rng.shuffle(shuffled)
-                    shuffled.sort(key=_struct_priority, reverse=True)
-                    extra_candidates = shuffled[: min(target_k, len(shuffled))]
+                if target_k <= 0:
+                    extra_candidates = []
+                elif target_k < len(extra_candidates):
+                    if extra_sampling_mode == "stratified":
+                        # Stratify by (is_multi_panel, primary_figure_type) using largest-remainder rounding
+                        groups: Dict[Tuple[int, str], List[Dict[str, Any]]] = {}
+                        for rec in extra_candidates:
+                            tbl = str(rec.get("table", rec.get("markdown", "")))
+                            is_multi = 1 if "\n\n|" in tbl else 0
+                            fig_type = str(rec.get("figure_type") or "").split(",")[0].strip().lower()
+                            groups.setdefault((is_multi, fig_type), []).append(rec)
+
+                        total_pool = len(extra_candidates)
+                        quotas: Dict[Tuple[int, str], int] = {}
+                        remainders: List[Tuple[float, Tuple[int, str]]] = []
+                        for key in sorted(groups.keys()):
+                            grp = groups[key]
+                            self.rng.shuffle(grp)
+                            exact = target_k * len(grp) / total_pool
+                            base_q = min(len(grp), int(exact))
+                            quotas[key] = base_q
+                            remainders.append((exact - base_q, key))
+
+                        leftover = target_k - sum(quotas.values())
+                        remainders.sort(key=lambda x: (-x[0], x[1]))
+                        for _, key in remainders:
+                            if leftover <= 0:
+                                break
+                            if quotas[key] < len(groups[key]):
+                                quotas[key] += 1
+                                leftover -= 1
+
+                        selected: List[Dict[str, Any]] = []
+                        for key in sorted(groups.keys()):
+                            selected.extend(groups[key][: quotas[key]])
+                        self.rng.shuffle(selected)
+                        extra_candidates = selected
+                    else:
+                        # Prioritize multi-table and multi-column (>=3 cols) synthetic samples for TEDS structure diversity
+                        def _struct_priority(r: Dict[str, Any]) -> Tuple[int, int]:
+                            tbl = str(r.get("table", r.get("markdown", "")))
+                            is_multi = 1 if "\n\n|" in tbl else 0
+                            first_ln = tbl.strip().split("\n")[0] if tbl.strip() else ""
+                            n_cols = max(0, len(first_ln.split("|")) - 2)
+                            return (is_multi, 1 if n_cols >= 3 else 0)
+
+                        shuffled = list(extra_candidates)
+                        self.rng.shuffle(shuffled)
+                        shuffled.sort(key=_struct_priority, reverse=True)
+                        extra_candidates = shuffled[: min(target_k, len(shuffled))]
 
             self.records.extend(extra_candidates)
 

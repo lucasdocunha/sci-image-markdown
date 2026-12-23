@@ -83,3 +83,44 @@ def test_training_arguments_propagate_seed(tmp_path):
     })
     assert args.seed == 2026
     assert args.data_seed == 2026
+
+
+def test_stratified_synthetic_sampling_preserves_multipanel_and_types(tmp_path):
+    import json
+
+    img_dir = tmp_path / "images"
+    img_dir.mkdir()
+    img_path = img_dir / "dummy.jpg"
+    Image.new("RGB", (32, 32), color=(255, 255, 255)).save(img_path)
+
+    base_path = tmp_path / "base.jsonl"
+    base_path.write_text(
+        json.dumps({"id": "b1", "image": "images/dummy.jpg", "table": "| a | b |\n|---|---|\n| 1 | 2 |"}) + "\n",
+        encoding="utf-8",
+    )
+
+    synth_rows = []
+    for i in range(100):
+        is_multi = i < 45
+        ft = "stacked spectra chart" if i % 2 == 0 else "multi-axis chart"
+        tbl = "| x | y |\n|---|---|\n| 1 | 2 |"
+        if is_multi:
+            tbl = f"{tbl}\n\n{tbl}"
+        synth_rows.append({"id": f"s{i}", "image": "images/dummy.jpg", "table": tbl, "figure_type": ft})
+
+    synth_path = tmp_path / "synth.jsonl"
+    synth_path.write_text("\n".join(json.dumps(r) for r in synth_rows) + "\n", encoding="utf-8")
+
+    ds = SciImageTableDataset(
+        data_path=str(base_path),
+        extra_data_paths=[str(synth_path)],
+        extra_max_samples=20,
+        extra_sampling_mode="stratified",
+        seed=42,
+    )
+    assert len(ds) == 1 + 20
+    extra = ds.records[1:]
+    n_multi = sum(1 for r in extra if "\n\n|" in r["table"])
+    assert n_multi == 9  # 45% of 20 = 9
+    n_spectra = sum(1 for r in extra if r["figure_type"] == "stacked spectra chart")
+    assert n_spectra == 10  # 50% of 20 = 10

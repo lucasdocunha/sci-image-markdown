@@ -10,6 +10,96 @@ OUT_DIR = BASE_DIR / "data" / "resultados_pro_slide"
 
 CHECKPOINTS = [
     {
+        "id": "lightonocr_3_4b_context_synthv3_200_ce_seed42_crop",
+        "display_name": "LightOnOCR-3-4B + Context + SynthV3-200 (seed 42, Crop+Fallback)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_context_synthv3_200_ce_seed42_hybrid",
+        "display_name": "LightOnOCR-3-4B + Context + SynthV3-200 (seed 42, Hybrid)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_context_synthv3_200_ce_seed42",
+        "display_name": "LightOnOCR-3-4B + Context + SynthV3-200 (seed 42, Whole)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_context_synthv3_200_ce_seed123_crop",
+        "display_name": "LightOnOCR-3-4B + Context + SynthV3-200 (seed 123, Crop+Fallback)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_context_synthv3_200_ce_seed123_hybrid",
+        "display_name": "LightOnOCR-3-4B + Context + SynthV3-200 (seed 123, Hybrid)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_context_synthv3_200_ce_seed123",
+        "display_name": "LightOnOCR-3-4B + Context + SynthV3-200 (seed 123, Whole)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_context_synthv3_200_ce_seed2026_crop",
+        "display_name": "LightOnOCR-3-4B + Context + SynthV3-200 (seed 2026, Crop+Fallback)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_context_synthv3_200_ce_seed2026_hybrid",
+        "display_name": "LightOnOCR-3-4B + Context + SynthV3-200 (seed 2026, Hybrid)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_context_synthv3_200_ce_seed2026",
+        "display_name": "LightOnOCR-3-4B + Context + SynthV3-200 (seed 2026, Whole)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_context_synthv3_500_ce_seed42_crop",
+        "display_name": "LightOnOCR-3-4B + Context + SynthV3-500 (seed 42, Crop+Fallback)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_context_synthv3_500_ce_seed42_hybrid",
+        "display_name": "LightOnOCR-3-4B + Context + SynthV3-500 (seed 42, Hybrid)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_context_synthv3_500_ce_seed42",
+        "display_name": "LightOnOCR-3-4B + Context + SynthV3-500 (seed 42, Whole)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_context_synthv3_500_ce_seed123_crop",
+        "display_name": "LightOnOCR-3-4B + Context + SynthV3-500 (seed 123, Crop+Fallback)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_context_synthv3_500_ce_seed123_hybrid",
+        "display_name": "LightOnOCR-3-4B + Context + SynthV3-500 (seed 123, Hybrid)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_context_synthv3_500_ce_seed123",
+        "display_name": "LightOnOCR-3-4B + Context + SynthV3-500 (seed 123, Whole)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_context_synthv3_500_ce_seed2026_crop",
+        "display_name": "LightOnOCR-3-4B + Context + SynthV3-500 (seed 2026, Crop+Fallback)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_context_synthv3_500_ce_seed2026_hybrid",
+        "display_name": "LightOnOCR-3-4B + Context + SynthV3-500 (seed 2026, Hybrid)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_context_synthv3_500_ce_seed2026",
+        "display_name": "LightOnOCR-3-4B + Context + SynthV3-500 (seed 2026, Whole)",
+        "local_target": "-",
+    },
+    {
         "id": "lightonocr_3_4b_context_ce_seed42_crop",
         "display_name": "LightOnOCR-3-4B + Context (seed 42, Crop+Fallback)",
         "local_target": "-",

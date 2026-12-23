@@ -15,6 +15,24 @@ Avaliação realizada no split de **teste oficial (373 figuras, 605 painéis)** 
 
 | Checkpoint | Métrica Local (antigo) | Oficial (`weighted`) | RMS Oficial | TEDS Oficial | Painéis Avaliados | Tabelas Extras | Status |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| LightOnOCR-3-4B + Context + SynthV3-200 (seed 42, Crop+Fallback) | - | 41.59 | 17.58 | 65.59 | 605 | 0 | Concluído |
+| LightOnOCR-3-4B + Context + SynthV3-200 (seed 42, Hybrid) | - | 41.30 | 17.54 | 65.06 | 605 | 0 | Concluído |
+| LightOnOCR-3-4B + Context + SynthV3-200 (seed 42, Whole) | - | 39.07 | 16.27 | 61.87 | 605 | 29 | Concluído |
+| LightOnOCR-3-4B + Context + SynthV3-200 (seed 123, Crop+Fallback) | - | 41.84 | 18.43 | 65.25 | 605 | 0 | Concluído |
+| LightOnOCR-3-4B + Context + SynthV3-200 (seed 123, Hybrid) | - | 40.80 | 17.25 | 64.36 | 605 | 0 | Concluído |
+| LightOnOCR-3-4B + Context + SynthV3-200 (seed 123, Whole) | - | 38.70 | 16.48 | 60.93 | 605 | 27 | Concluído |
+| LightOnOCR-3-4B + Context + SynthV3-200 (seed 2026, Crop+Fallback) | - | 42.16 | 18.29 | 66.03 | 605 | 0 | Concluído |
+| LightOnOCR-3-4B + Context + SynthV3-200 (seed 2026, Hybrid) | - | 40.98 | 16.51 | 65.46 | 605 | 0 | Concluído |
+| LightOnOCR-3-4B + Context + SynthV3-200 (seed 2026, Whole) | - | 38.94 | 15.27 | 62.61 | 605 | 32 | Concluído |
+| LightOnOCR-3-4B + Context + SynthV3-500 (seed 42, Crop+Fallback) | - | 40.44 | 15.76 | 65.13 | 605 | 0 | Concluído |
+| LightOnOCR-3-4B + Context + SynthV3-500 (seed 42, Hybrid) | - | 40.51 | 16.66 | 64.36 | 605 | 0 | Concluído |
+| LightOnOCR-3-4B + Context + SynthV3-500 (seed 42, Whole) | - | 37.90 | 15.83 | 59.98 | 605 | 36 | Concluído |
+| LightOnOCR-3-4B + Context + SynthV3-500 (seed 123, Crop+Fallback) | - | 41.61 | 18.09 | 65.13 | 605 | 0 | Concluído |
+| LightOnOCR-3-4B + Context + SynthV3-500 (seed 123, Hybrid) | - | 40.99 | 17.19 | 64.80 | 605 | 0 | Concluído |
+| LightOnOCR-3-4B + Context + SynthV3-500 (seed 123, Whole) | - | 39.10 | 16.26 | 61.94 | 605 | 39 | Concluído |
+| LightOnOCR-3-4B + Context + SynthV3-500 (seed 2026, Crop+Fallback) | - | 40.54 | 16.38 | 64.71 | 605 | 0 | Concluído |
+| LightOnOCR-3-4B + Context + SynthV3-500 (seed 2026, Hybrid) | - | 41.19 | 16.88 | 65.50 | 605 | 0 | Concluído |
+| LightOnOCR-3-4B + Context + SynthV3-500 (seed 2026, Whole) | - | 39.12 | 16.03 | 62.22 | 605 | 56 | Concluído |
 | LightOnOCR-3-4B + Context (seed 42, Crop+Fallback) | - | 41.53 | 18.38 | 64.69 | 605 | 0 | Concluído |
 | LightOnOCR-3-4B + Context (seed 42, Hybrid) | - | 41.97 | 18.62 | 65.33 | 605 | 0 | Concluído |
 | LightOnOCR-3-4B + Context (seed 42, Whole) | - | 39.79 | 17.34 | 62.24 | 605 | 35 | Concluído |

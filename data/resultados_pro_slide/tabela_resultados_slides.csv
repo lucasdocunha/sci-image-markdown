@@ -1,4 +1,22 @@
 Checkpoint,ID,Local (antigo),Local (re-executado),Oficial (weighted),RMS oficial,TEDS oficial,n_panels,extra_tables,Status
+"LightOnOCR-3-4B + Context + SynthV3-200 (seed 42, Crop+Fallback)",lightonocr_3_4b_context_synthv3_200_ce_seed42_crop,-,-,41.59,17.58,65.59,605,0,Concluído
+"LightOnOCR-3-4B + Context + SynthV3-200 (seed 42, Hybrid)",lightonocr_3_4b_context_synthv3_200_ce_seed42_hybrid,-,-,41.30,17.54,65.06,605,0,Concluído
+"LightOnOCR-3-4B + Context + SynthV3-200 (seed 42, Whole)",lightonocr_3_4b_context_synthv3_200_ce_seed42,-,53.80,39.07,16.27,61.87,605,29,Concluído
+"LightOnOCR-3-4B + Context + SynthV3-200 (seed 123, Crop+Fallback)",lightonocr_3_4b_context_synthv3_200_ce_seed123_crop,-,-,41.84,18.43,65.25,605,0,Concluído
+"LightOnOCR-3-4B + Context + SynthV3-200 (seed 123, Hybrid)",lightonocr_3_4b_context_synthv3_200_ce_seed123_hybrid,-,-,40.80,17.25,64.36,605,0,Concluído
+"LightOnOCR-3-4B + Context + SynthV3-200 (seed 123, Whole)",lightonocr_3_4b_context_synthv3_200_ce_seed123,-,54.02,38.70,16.48,60.93,605,27,Concluído
+"LightOnOCR-3-4B + Context + SynthV3-200 (seed 2026, Crop+Fallback)",lightonocr_3_4b_context_synthv3_200_ce_seed2026_crop,-,-,42.16,18.29,66.03,605,0,Concluído
+"LightOnOCR-3-4B + Context + SynthV3-200 (seed 2026, Hybrid)",lightonocr_3_4b_context_synthv3_200_ce_seed2026_hybrid,-,-,40.98,16.51,65.46,605,0,Concluído
+"LightOnOCR-3-4B + Context + SynthV3-200 (seed 2026, Whole)",lightonocr_3_4b_context_synthv3_200_ce_seed2026,-,53.43,38.94,15.27,62.61,605,32,Concluído
+"LightOnOCR-3-4B + Context + SynthV3-500 (seed 42, Crop+Fallback)",lightonocr_3_4b_context_synthv3_500_ce_seed42_crop,-,-,40.44,15.76,65.13,605,0,Concluído
+"LightOnOCR-3-4B + Context + SynthV3-500 (seed 42, Hybrid)",lightonocr_3_4b_context_synthv3_500_ce_seed42_hybrid,-,-,40.51,16.66,64.36,605,0,Concluído
+"LightOnOCR-3-4B + Context + SynthV3-500 (seed 42, Whole)",lightonocr_3_4b_context_synthv3_500_ce_seed42,-,53.90,37.90,15.83,59.98,605,36,Concluído
+"LightOnOCR-3-4B + Context + SynthV3-500 (seed 123, Crop+Fallback)",lightonocr_3_4b_context_synthv3_500_ce_seed123_crop,-,-,41.61,18.09,65.13,605,0,Concluído
+"LightOnOCR-3-4B + Context + SynthV3-500 (seed 123, Hybrid)",lightonocr_3_4b_context_synthv3_500_ce_seed123_hybrid,-,-,40.99,17.19,64.80,605,0,Concluído
+"LightOnOCR-3-4B + Context + SynthV3-500 (seed 123, Whole)",lightonocr_3_4b_context_synthv3_500_ce_seed123,-,53.11,39.10,16.26,61.94,605,39,Concluído
+"LightOnOCR-3-4B + Context + SynthV3-500 (seed 2026, Crop+Fallback)",lightonocr_3_4b_context_synthv3_500_ce_seed2026_crop,-,-,40.54,16.38,64.71,605,0,Concluído
+"LightOnOCR-3-4B + Context + SynthV3-500 (seed 2026, Hybrid)",lightonocr_3_4b_context_synthv3_500_ce_seed2026_hybrid,-,-,41.19,16.88,65.50,605,0,Concluído
+"LightOnOCR-3-4B + Context + SynthV3-500 (seed 2026, Whole)",lightonocr_3_4b_context_synthv3_500_ce_seed2026,-,53.17,39.12,16.03,62.22,605,56,Concluído
 "LightOnOCR-3-4B + Context (seed 42, Crop+Fallback)",lightonocr_3_4b_context_ce_seed42_crop,-,-,41.53,18.38,64.69,605,0,Concluído
 "LightOnOCR-3-4B + Context (seed 42, Hybrid)",lightonocr_3_4b_context_ce_seed42_hybrid,-,-,41.97,18.62,65.33,605,0,Concluído
 "LightOnOCR-3-4B + Context (seed 42, Whole)",lightonocr_3_4b_context_ce_seed42,-,54.24,39.79,17.34,62.24,605,35,Concluído

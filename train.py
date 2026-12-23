@@ -67,6 +67,9 @@ def main(config: str, model_config: str, training_config: str, seed: int, output
     double_aug_prob = float(data_cfg.get("double_table_aug_prob", 0.02))
     synth_ratio_raw = data_cfg.get("synthetic_sample_ratio", 0.02)
     synth_sample_ratio = float(synth_ratio_raw) if synth_ratio_raw is not None else None
+    synth_max_raw = data_cfg.get("synthetic_max_samples")
+    synth_max_samples = int(synth_max_raw) if synth_max_raw is not None else None
+    synth_sampling_mode = str(data_cfg.get("synthetic_sampling_mode", "priority"))
     train_dataset = SciImageTableDataset(
         data_path=data_cfg.get("train_file", "data/processed/train.jsonl"),
         image_dir=data_cfg.get("image_folder"),
@@ -74,6 +77,8 @@ def main(config: str, model_config: str, training_config: str, seed: int, output
         max_image_resolution=max_res,
         extra_data_paths=extra_train_paths,
         extra_sample_ratio=synth_sample_ratio,
+        extra_max_samples=synth_max_samples,
+        extra_sampling_mode=synth_sampling_mode,
         full_extra_data_paths=full_extra_paths,
         double_table_aug_prob=double_aug_prob,
         seed=run_seed,
@@ -81,7 +86,8 @@ def main(config: str, model_config: str, training_config: str, seed: int, output
     logger.info(
         f"Loaded {len(train_dataset)} total training samples "
         f"(full_extra_sources={len(full_extra_paths)}, sampled_extra_sources={len(extra_train_paths)}, "
-        f"synth_ratio={synth_sample_ratio}, double_table_aug_prob={double_aug_prob:.0%}, seed={run_seed})."
+        f"synth_ratio={synth_sample_ratio}, synth_max={synth_max_samples}, sampling_mode={synth_sampling_mode}, "
+        f"double_table_aug_prob={double_aug_prob:.0%}, seed={run_seed})."
     )
 
     eval_dataset = None
