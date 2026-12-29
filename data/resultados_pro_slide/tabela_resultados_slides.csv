@@ -1,4 +1,34 @@
 Checkpoint,ID,Local (antigo),Local (re-executado),Oficial (weighted),RMS oficial,TEDS oficial,n_panels,extra_tables,Status
+"LightOnOCR-3-4B + Routed (Real + 2-Stage A Priori, seed 42, Hybrid)",lightonocr_3_4b_routed_real_2stage_seed42_hybrid,-,-,42.67,19.02,66.33,605,0,Concluído
+"LightOnOCR-3-4B + Routed (Real + 2-Stage A Priori, seed 123, Hybrid)",lightonocr_3_4b_routed_real_2stage_seed123_hybrid,-,-,42.31,18.46,66.17,605,0,Concluído
+"LightOnOCR-3-4B + Routed (Real + 2-Stage A Priori, seed 2026, Hybrid)",lightonocr_3_4b_routed_real_2stage_seed2026_hybrid,-,-,42.56,18.49,66.63,605,0,Concluído
+"LightOnOCR-3-4B + 2-Stage v2A Replay (1500+Real -> Real, seed 42, Crop+Fallback)",lightonocr_3_4b_2stage_v2a_replay_real_ce_seed42_crop,-,-,-,-,-,-,-,Pendente
+"LightOnOCR-3-4B + 2-Stage v2A Replay (1500+Real -> Real, seed 42, Hybrid)",lightonocr_3_4b_2stage_v2a_replay_real_ce_seed42_hybrid,-,-,-,-,-,-,-,Pendente
+"LightOnOCR-3-4B + 2-Stage v2A Replay (1500+Real -> Real, seed 42, Whole)",lightonocr_3_4b_2stage_v2a_replay_real_ce_seed42,-,-,-,-,-,-,-,Pendente
+"LightOnOCR-3-4B + 2-Stage v2A Replay (1500+Real -> Real, seed 123, Crop+Fallback)",lightonocr_3_4b_2stage_v2a_replay_real_ce_seed123_crop,-,-,-,-,-,-,-,Pendente
+"LightOnOCR-3-4B + 2-Stage v2A Replay (1500+Real -> Real, seed 123, Hybrid)",lightonocr_3_4b_2stage_v2a_replay_real_ce_seed123_hybrid,-,-,-,-,-,-,-,Pendente
+"LightOnOCR-3-4B + 2-Stage v2A Replay (1500+Real -> Real, seed 123, Whole)",lightonocr_3_4b_2stage_v2a_replay_real_ce_seed123,-,-,-,-,-,-,-,Pendente
+"LightOnOCR-3-4B + 2-Stage v2A Replay (1500+Real -> Real, seed 2026, Crop+Fallback)",lightonocr_3_4b_2stage_v2a_replay_real_ce_seed2026_crop,-,-,-,-,-,-,-,Pendente
+"LightOnOCR-3-4B + 2-Stage v2A Replay (1500+Real -> Real, seed 2026, Hybrid)",lightonocr_3_4b_2stage_v2a_replay_real_ce_seed2026_hybrid,-,-,-,-,-,-,-,Pendente
+"LightOnOCR-3-4B + 2-Stage v2A Replay (1500+Real -> Real, seed 2026, Whole)",lightonocr_3_4b_2stage_v2a_replay_real_ce_seed2026,-,-,-,-,-,-,-,Pendente
+"LightOnOCR-3-4B + 2-Stage v2B Short1500 (1500 -> Real lr1e-4, seed 42, Crop+Fallback)",lightonocr_3_4b_2stage_v2b_short1500_real_ce_seed42_crop,-,-,-,-,-,-,-,Pendente
+"LightOnOCR-3-4B + 2-Stage v2B Short1500 (1500 -> Real lr1e-4, seed 42, Hybrid)",lightonocr_3_4b_2stage_v2b_short1500_real_ce_seed42_hybrid,-,-,-,-,-,-,-,Pendente
+"LightOnOCR-3-4B + 2-Stage v2B Short1500 (1500 -> Real lr1e-4, seed 42, Whole)",lightonocr_3_4b_2stage_v2b_short1500_real_ce_seed42,-,-,-,-,-,-,-,Pendente
+"LightOnOCR-3-4B + 2-Stage v2B Short1500 (1500 -> Real lr1e-4, seed 123, Crop+Fallback)",lightonocr_3_4b_2stage_v2b_short1500_real_ce_seed123_crop,-,-,-,-,-,-,-,Pendente
+"LightOnOCR-3-4B + 2-Stage v2B Short1500 (1500 -> Real lr1e-4, seed 123, Hybrid)",lightonocr_3_4b_2stage_v2b_short1500_real_ce_seed123_hybrid,-,-,-,-,-,-,-,Pendente
+"LightOnOCR-3-4B + 2-Stage v2B Short1500 (1500 -> Real lr1e-4, seed 123, Whole)",lightonocr_3_4b_2stage_v2b_short1500_real_ce_seed123,-,-,-,-,-,-,-,Pendente
+"LightOnOCR-3-4B + 2-Stage v2B Short1500 (1500 -> Real lr1e-4, seed 2026, Crop+Fallback)",lightonocr_3_4b_2stage_v2b_short1500_real_ce_seed2026_crop,-,-,-,-,-,-,-,Pendente
+"LightOnOCR-3-4B + 2-Stage v2B Short1500 (1500 -> Real lr1e-4, seed 2026, Hybrid)",lightonocr_3_4b_2stage_v2b_short1500_real_ce_seed2026_hybrid,-,-,-,-,-,-,-,Pendente
+"LightOnOCR-3-4B + 2-Stage v2B Short1500 (1500 -> Real lr1e-4, seed 2026, Whole)",lightonocr_3_4b_2stage_v2b_short1500_real_ce_seed2026,-,-,-,-,-,-,-,Pendente
+"LightOnOCR-3-4B + 2-Stage (SynthV3-5000 -> Real+Context, seed 42, Crop+Fallback)",lightonocr_3_4b_2stage_synthv3_5000_real_ce_seed42_crop,-,-,41.32,17.12,65.51,605,0,Concluído
+"LightOnOCR-3-4B + 2-Stage (SynthV3-5000 -> Real+Context, seed 42, Hybrid)",lightonocr_3_4b_2stage_synthv3_5000_real_ce_seed42_hybrid,-,-,42.07,17.53,66.61,605,0,Concluído
+"LightOnOCR-3-4B + 2-Stage (SynthV3-5000 -> Real+Context, seed 42, Whole)",lightonocr_3_4b_2stage_synthv3_5000_real_ce_seed42,-,54.71,40.06,16.98,63.13,605,26,Concluído
+"LightOnOCR-3-4B + 2-Stage (SynthV3-5000 -> Real+Context, seed 123, Crop+Fallback)",lightonocr_3_4b_2stage_synthv3_5000_real_ce_seed123_crop,-,-,40.93,16.22,65.64,605,0,Concluído
+"LightOnOCR-3-4B + 2-Stage (SynthV3-5000 -> Real+Context, seed 123, Hybrid)",lightonocr_3_4b_2stage_synthv3_5000_real_ce_seed123_hybrid,-,-,41.25,16.61,65.89,605,0,Concluído
+"LightOnOCR-3-4B + 2-Stage (SynthV3-5000 -> Real+Context, seed 123, Whole)",lightonocr_3_4b_2stage_synthv3_5000_real_ce_seed123,-,54.30,39.23,16.20,62.25,605,32,Concluído
+"LightOnOCR-3-4B + 2-Stage (SynthV3-5000 -> Real+Context, seed 2026, Crop+Fallback)",lightonocr_3_4b_2stage_synthv3_5000_real_ce_seed2026_crop,-,-,41.27,16.78,65.77,605,0,Concluído
+"LightOnOCR-3-4B + 2-Stage (SynthV3-5000 -> Real+Context, seed 2026, Hybrid)",lightonocr_3_4b_2stage_synthv3_5000_real_ce_seed2026_hybrid,-,-,41.10,16.35,65.85,605,0,Concluído
+"LightOnOCR-3-4B + 2-Stage (SynthV3-5000 -> Real+Context, seed 2026, Whole)",lightonocr_3_4b_2stage_synthv3_5000_real_ce_seed2026,-,54.36,39.20,15.99,62.41,605,26,Concluído
 "LightOnOCR-3-4B + Context + SynthV3-200 (seed 42, Crop+Fallback)",lightonocr_3_4b_context_synthv3_200_ce_seed42_crop,-,-,41.59,17.58,65.59,605,0,Concluído
 "LightOnOCR-3-4B + Context + SynthV3-200 (seed 42, Hybrid)",lightonocr_3_4b_context_synthv3_200_ce_seed42_hybrid,-,-,41.30,17.54,65.06,605,0,Concluído
 "LightOnOCR-3-4B + Context + SynthV3-200 (seed 42, Whole)",lightonocr_3_4b_context_synthv3_200_ce_seed42,-,53.80,39.07,16.27,61.87,605,29,Concluído

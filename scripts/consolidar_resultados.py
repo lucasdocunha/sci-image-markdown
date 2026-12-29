@@ -10,6 +10,111 @@ OUT_DIR = BASE_DIR / "data" / "resultados_pro_slide"
 
 CHECKPOINTS = [
     {
+        "id": "lightonocr_3_4b_routed_real_2stage_seed42_hybrid",
+        "display_name": "LightOnOCR-3-4B + Routed (Real + 2-Stage A Priori, seed 42, Hybrid)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_routed_real_2stage_seed123_hybrid",
+        "display_name": "LightOnOCR-3-4B + Routed (Real + 2-Stage A Priori, seed 123, Hybrid)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_routed_real_2stage_seed2026_hybrid",
+        "display_name": "LightOnOCR-3-4B + Routed (Real + 2-Stage A Priori, seed 2026, Hybrid)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_2stage_v2a_replay_real_ce_seed42_crop",
+        "display_name": "LightOnOCR-3-4B + 2-Stage v2A Replay (1500+Real -> Real, seed 42, Crop+Fallback)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_2stage_v2a_replay_real_ce_seed42_hybrid",
+        "display_name": "LightOnOCR-3-4B + 2-Stage v2A Replay (1500+Real -> Real, seed 42, Hybrid)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_2stage_v2a_replay_real_ce_seed42",
+        "display_name": "LightOnOCR-3-4B + 2-Stage v2A Replay (1500+Real -> Real, seed 42, Whole)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_2stage_v2a_replay_real_ce_seed123_crop",
+        "display_name": "LightOnOCR-3-4B + 2-Stage v2A Replay (1500+Real -> Real, seed 123, Crop+Fallback)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_2stage_v2a_replay_real_ce_seed123_hybrid",
+        "display_name": "LightOnOCR-3-4B + 2-Stage v2A Replay (1500+Real -> Real, seed 123, Hybrid)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_2stage_v2a_replay_real_ce_seed123",
+        "display_name": "LightOnOCR-3-4B + 2-Stage v2A Replay (1500+Real -> Real, seed 123, Whole)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_2stage_v2a_replay_real_ce_seed2026_crop",
+        "display_name": "LightOnOCR-3-4B + 2-Stage v2A Replay (1500+Real -> Real, seed 2026, Crop+Fallback)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_2stage_v2a_replay_real_ce_seed2026_hybrid",
+        "display_name": "LightOnOCR-3-4B + 2-Stage v2A Replay (1500+Real -> Real, seed 2026, Hybrid)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_2stage_v2a_replay_real_ce_seed2026",
+        "display_name": "LightOnOCR-3-4B + 2-Stage v2A Replay (1500+Real -> Real, seed 2026, Whole)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_2stage_v2b_short1500_real_ce_seed42_crop",
+        "display_name": "LightOnOCR-3-4B + 2-Stage v2B Short1500 (1500 -> Real lr1e-4, seed 42, Crop+Fallback)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_2stage_v2b_short1500_real_ce_seed42_hybrid",
+        "display_name": "LightOnOCR-3-4B + 2-Stage v2B Short1500 (1500 -> Real lr1e-4, seed 42, Hybrid)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_2stage_v2b_short1500_real_ce_seed42",
+        "display_name": "LightOnOCR-3-4B + 2-Stage v2B Short1500 (1500 -> Real lr1e-4, seed 42, Whole)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_2stage_v2b_short1500_real_ce_seed123_crop",
+        "display_name": "LightOnOCR-3-4B + 2-Stage v2B Short1500 (1500 -> Real lr1e-4, seed 123, Crop+Fallback)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_2stage_v2b_short1500_real_ce_seed123_hybrid",
+        "display_name": "LightOnOCR-3-4B + 2-Stage v2B Short1500 (1500 -> Real lr1e-4, seed 123, Hybrid)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_2stage_v2b_short1500_real_ce_seed123",
+        "display_name": "LightOnOCR-3-4B + 2-Stage v2B Short1500 (1500 -> Real lr1e-4, seed 123, Whole)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_2stage_v2b_short1500_real_ce_seed2026_crop",
+        "display_name": "LightOnOCR-3-4B + 2-Stage v2B Short1500 (1500 -> Real lr1e-4, seed 2026, Crop+Fallback)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_2stage_v2b_short1500_real_ce_seed2026_hybrid",
+        "display_name": "LightOnOCR-3-4B + 2-Stage v2B Short1500 (1500 -> Real lr1e-4, seed 2026, Hybrid)",
+        "local_target": "-",
+    },
+    {
+        "id": "lightonocr_3_4b_2stage_v2b_short1500_real_ce_seed2026",
+        "display_name": "LightOnOCR-3-4B + 2-Stage v2B Short1500 (1500 -> Real lr1e-4, seed 2026, Whole)",
+        "local_target": "-",
+    },
+    {
         "id": "lightonocr_3_4b_2stage_synthv3_5000_real_ce_seed42_crop",
         "display_name": "LightOnOCR-3-4B + 2-Stage (SynthV3-5000 -> Real+Context, seed 42, Crop+Fallback)",
         "local_target": "-",

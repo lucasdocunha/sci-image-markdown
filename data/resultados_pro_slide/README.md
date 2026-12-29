@@ -15,6 +15,36 @@ Avaliação realizada no split de **teste oficial (373 figuras, 605 painéis)** 
 
 | Checkpoint | Métrica Local (antigo) | Oficial (`weighted`) | RMS Oficial | TEDS Oficial | Painéis Avaliados | Tabelas Extras | Status |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| LightOnOCR-3-4B + Routed (Real + 2-Stage A Priori, seed 42, Hybrid) | - | 42.67 | 19.02 | 66.33 | 605 | 0 | Concluído |
+| LightOnOCR-3-4B + Routed (Real + 2-Stage A Priori, seed 123, Hybrid) | - | 42.31 | 18.46 | 66.17 | 605 | 0 | Concluído |
+| LightOnOCR-3-4B + Routed (Real + 2-Stage A Priori, seed 2026, Hybrid) | - | 42.56 | 18.49 | 66.63 | 605 | 0 | Concluído |
+| LightOnOCR-3-4B + 2-Stage v2A Replay (1500+Real -> Real, seed 42, Crop+Fallback) | - | - | - | - | - | - | Pendente |
+| LightOnOCR-3-4B + 2-Stage v2A Replay (1500+Real -> Real, seed 42, Hybrid) | - | - | - | - | - | - | Pendente |
+| LightOnOCR-3-4B + 2-Stage v2A Replay (1500+Real -> Real, seed 42, Whole) | - | - | - | - | - | - | Pendente |
+| LightOnOCR-3-4B + 2-Stage v2A Replay (1500+Real -> Real, seed 123, Crop+Fallback) | - | - | - | - | - | - | Pendente |
+| LightOnOCR-3-4B + 2-Stage v2A Replay (1500+Real -> Real, seed 123, Hybrid) | - | - | - | - | - | - | Pendente |
+| LightOnOCR-3-4B + 2-Stage v2A Replay (1500+Real -> Real, seed 123, Whole) | - | - | - | - | - | - | Pendente |
+| LightOnOCR-3-4B + 2-Stage v2A Replay (1500+Real -> Real, seed 2026, Crop+Fallback) | - | - | - | - | - | - | Pendente |
+| LightOnOCR-3-4B + 2-Stage v2A Replay (1500+Real -> Real, seed 2026, Hybrid) | - | - | - | - | - | - | Pendente |
+| LightOnOCR-3-4B + 2-Stage v2A Replay (1500+Real -> Real, seed 2026, Whole) | - | - | - | - | - | - | Pendente |
+| LightOnOCR-3-4B + 2-Stage v2B Short1500 (1500 -> Real lr1e-4, seed 42, Crop+Fallback) | - | - | - | - | - | - | Pendente |
+| LightOnOCR-3-4B + 2-Stage v2B Short1500 (1500 -> Real lr1e-4, seed 42, Hybrid) | - | - | - | - | - | - | Pendente |
+| LightOnOCR-3-4B + 2-Stage v2B Short1500 (1500 -> Real lr1e-4, seed 42, Whole) | - | - | - | - | - | - | Pendente |
+| LightOnOCR-3-4B + 2-Stage v2B Short1500 (1500 -> Real lr1e-4, seed 123, Crop+Fallback) | - | - | - | - | - | - | Pendente |
+| LightOnOCR-3-4B + 2-Stage v2B Short1500 (1500 -> Real lr1e-4, seed 123, Hybrid) | - | - | - | - | - | - | Pendente |
+| LightOnOCR-3-4B + 2-Stage v2B Short1500 (1500 -> Real lr1e-4, seed 123, Whole) | - | - | - | - | - | - | Pendente |
+| LightOnOCR-3-4B + 2-Stage v2B Short1500 (1500 -> Real lr1e-4, seed 2026, Crop+Fallback) | - | - | - | - | - | - | Pendente |
+| LightOnOCR-3-4B + 2-Stage v2B Short1500 (1500 -> Real lr1e-4, seed 2026, Hybrid) | - | - | - | - | - | - | Pendente |
+| LightOnOCR-3-4B + 2-Stage v2B Short1500 (1500 -> Real lr1e-4, seed 2026, Whole) | - | - | - | - | - | - | Pendente |
+| LightOnOCR-3-4B + 2-Stage (SynthV3-5000 -> Real+Context, seed 42, Crop+Fallback) | - | 41.32 | 17.12 | 65.51 | 605 | 0 | Concluído |
+| LightOnOCR-3-4B + 2-Stage (SynthV3-5000 -> Real+Context, seed 42, Hybrid) | - | 42.07 | 17.53 | 66.61 | 605 | 0 | Concluído |
+| LightOnOCR-3-4B + 2-Stage (SynthV3-5000 -> Real+Context, seed 42, Whole) | - | 40.06 | 16.98 | 63.13 | 605 | 26 | Concluído |
+| LightOnOCR-3-4B + 2-Stage (SynthV3-5000 -> Real+Context, seed 123, Crop+Fallback) | - | 40.93 | 16.22 | 65.64 | 605 | 0 | Concluído |
+| LightOnOCR-3-4B + 2-Stage (SynthV3-5000 -> Real+Context, seed 123, Hybrid) | - | 41.25 | 16.61 | 65.89 | 605 | 0 | Concluído |
+| LightOnOCR-3-4B + 2-Stage (SynthV3-5000 -> Real+Context, seed 123, Whole) | - | 39.23 | 16.20 | 62.25 | 605 | 32 | Concluído |
+| LightOnOCR-3-4B + 2-Stage (SynthV3-5000 -> Real+Context, seed 2026, Crop+Fallback) | - | 41.27 | 16.78 | 65.77 | 605 | 0 | Concluído |
+| LightOnOCR-3-4B + 2-Stage (SynthV3-5000 -> Real+Context, seed 2026, Hybrid) | - | 41.10 | 16.35 | 65.85 | 605 | 0 | Concluído |
+| LightOnOCR-3-4B + 2-Stage (SynthV3-5000 -> Real+Context, seed 2026, Whole) | - | 39.20 | 15.99 | 62.41 | 605 | 26 | Concluído |
 | LightOnOCR-3-4B + Context + SynthV3-200 (seed 42, Crop+Fallback) | - | 41.59 | 17.58 | 65.59 | 605 | 0 | Concluído |
 | LightOnOCR-3-4B + Context + SynthV3-200 (seed 42, Hybrid) | - | 41.30 | 17.54 | 65.06 | 605 | 0 | Concluído |
 | LightOnOCR-3-4B + Context + SynthV3-200 (seed 42, Whole) | - | 39.07 | 16.27 | 61.87 | 605 | 29 | Concluído |
